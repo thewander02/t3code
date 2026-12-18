@@ -1,0 +1,22 @@
+/*
+ * Personal CSS overrides for your custom T3 Code fork.
+ *
+ * Loaded immediately after `apps/web/src/index.css` in `apps/web/src/main.tsx`.
+ * Keeping your styling tweaks here avoids merge conflicts when syncing upstream
+ * `pingdotgg/t3code` into your `custom` branch.
+ *
+ * Useful tokens defined in `apps/web/src/index.css`:
+ *   --control-radius, --chat-content-max-width, --workspace-topbar-height,
+ *   --glass-blur, --glass-opacity, --app-scrollbar-width, --font-sans, --font-mono,
+ *   --background, --foreground, --sidebar, --sidebar-foreground, --border, --primary
+ *
+ * Example:
+ * :root {
+ *   --chat-content-max-width: 56rem;
+ *   --control-radius: 0.375rem;
+ * }
+ *
+ * .dark {
+ *   --background: oklch(0.12 0.008 260);
+ * }
+ */
