@@ -25,9 +25,9 @@ const FAILURE_OPERATION_BY_ACTION = {
 } as const satisfies Record<ExternalLinkContextMenuAction, ExternalLinkContextMenuFailureOperation>;
 
 const EXTERNAL_LINK_CONTEXT_MENU_ITEMS = [
-  { id: "open-in-preview", label: msg("Open in integrated browser") },
-  { id: "open-external", label: msg("Open in system browser") },
-  { id: "copy-link", label: msg("Copy Link") },
+  { id: "open-in-preview", label: msg("Open in integrated browser"), icon: "globe" },
+  { id: "open-external", label: msg("Open in system browser"), icon: "external-link" },
+  { id: "copy-link", label: msg("Copy Link"), icon: "copy", separatorBefore: true },
 ] as const satisfies readonly ContextMenuItem<ExternalLinkContextMenuAction>[];
 
 function externalLinkContextMenuItems(
@@ -37,21 +37,33 @@ function externalLinkContextMenuItems(
   },
   m: M,
 ): readonly ContextMenuItem<ExternalLinkContextMenuAction>[] {
-  const items = (
+  const openItems = (
     options.canOpenInPreview
-      ? EXTERNAL_LINK_CONTEXT_MENU_ITEMS
-      : EXTERNAL_LINK_CONTEXT_MENU_ITEMS.filter((item) => item.id !== "open-in-preview")
-  ).map((item) => ({ id: item.id, label: m(item.label) }));
-  if (options.threadLinkAction === undefined) return items;
+      ? EXTERNAL_LINK_CONTEXT_MENU_ITEMS.slice(0, 2)
+      : EXTERNAL_LINK_CONTEXT_MENU_ITEMS.slice(1, 2)
+  ).map((item) => ({ id: item.id, label: m(item.label), icon: item.icon }));
+  const copyItem = EXTERNAL_LINK_CONTEXT_MENU_ITEMS[2];
   return [
+    ...openItems,
+    ...(options.threadLinkAction !== undefined
+      ? [
+          {
+            id: options.threadLinkAction,
+            label:
+              options.threadLinkAction === "link-to-thread"
+                ? m(msg("Link to thread"))
+                : m(msg("Unlink from thread")),
+            icon: options.threadLinkAction === "link-to-thread" ? "link" : "unlink",
+            separatorBefore: true,
+          },
+        ]
+      : []),
     {
-      id: options.threadLinkAction,
-      label:
-        options.threadLinkAction === "link-to-thread"
-          ? m(msg("Link to thread"))
-          : m(msg("Unlink from thread")),
+      id: copyItem.id,
+      label: m(copyItem.label),
+      icon: copyItem.icon,
+      separatorBefore: true,
     },
-    ...items,
   ];
 }
 

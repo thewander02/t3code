@@ -109,7 +109,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    * Compact UI geometry. Keep these values semantic so sidebar, palette,
    * tooltip, and toolbar controls cannot quietly drift apart.
    */
-  --control-radius: 0.5rem;
+  --control-radius: 9999px;
   --sidebar-content-inset: 0.5rem;
   --sidebar-control-gap: 0.5rem;
   --sidebar-icon-color: color-mix(
@@ -126,9 +126,24 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
      previewMiniPlayerLayout.ts), then dialogs and popovers (50 and up), including the
      thread details card when it opens as a popover and the composer suggestion menu. */
   --z-sheet: 46;
-  --glass-blur: 12px;
-  --glass-opacity: 80%;
-  --glass-saturation: 1.14;
+  --glass-blur: 24px;
+  --glass-opacity: 82%;
+  --glass-saturation: 1.5;
+  --smooth-ring-color: rgb(0 0 0 / 8%);
+  --smooth-shadow-ring-md:
+    0 17.54px 23.39px 0 rgb(0 0 0 / 4%), 0 9.4px 12.5px 0 rgb(0 0 0 / 3%),
+    0 5.25px 7px 0 rgb(0 0 0 / 2%), 0 2.79px 3.72px -2px rgb(0 0 0 / 1%),
+    0 1.16px 1.5px 0 rgb(0 0 0 / 1%), 0 0 0 1px var(--smooth-ring-color);
+  --smooth-shadow-ring-lg:
+    inset 0 0.5px 0 0 rgb(255 255 255 / 18%), 0 25px 50px 0 rgb(0 0 0 / 5%),
+    0 12px 24px 0 rgb(0 0 0 / 4%), 0 6px 12px 0 rgb(0 0 0 / 3%), 0 3px 6px 0 rgb(0 0 0 / 2%),
+    0 1.5px 3px 0 rgb(0 0 0 / 2%), 0 0 0 1px var(--smooth-ring-color);
+  --smooth-shadow-ring-2xl:
+    inset 0 0.5px 0 0 rgb(255 255 255 / 22%), 0 60px 120px 0 rgb(0 0 0 / 7%),
+    0 30px 60px 0 rgb(0 0 0 / 6%), 0 15px 30px 0 rgb(0 0 0 / 5%), 0 7.5px 15px 0 rgb(0 0 0 / 4%),
+    0 3px 6px 0 rgb(0 0 0 / 3%), 0 0 0 1px var(--smooth-ring-color);
+  --card-shadow: var(--smooth-shadow-ring-md);
+  --pane-shadow: var(--smooth-shadow-ring-lg);
   --desktop-window-right-resize-inset: 0px;
   --workspace-topbar-height: 52px;
   --workspace-controls-top: 0px;
@@ -160,11 +175,27 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 
   @variant dark {
     --appearance-contrast-target: white;
-    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on #000; 35% renders as gray 89, just under. */
-    --app-scrollbar-thumb: rgb(255 255 255 / 36%);
-    --app-scrollbar-thumb-hover: rgb(255 255 255 / 45%);
-    --glass-blur: 16px;
-    --glass-saturation: 1.08;
+    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on dark surfaces. */
+    --app-scrollbar-thumb: rgb(255 255 255 / 22%);
+    --app-scrollbar-thumb-hover: rgb(255 255 255 / 38%);
+    --glass-blur: 28px;
+    --glass-opacity: 76%;
+    --glass-saturation: 1.5;
+    --smooth-ring-color: oklch(1 0 0 / 10%);
+    --smooth-shadow-ring-md:
+      inset 0 0.5px 0 0 rgb(255 255 255 / 6%), 0 17.54px 23.39px 0 rgb(0 0 0 / 28%),
+      0 9.4px 12.5px 0 rgb(0 0 0 / 22%), 0 5.25px 7px 0 rgb(0 0 0 / 16%),
+      0 0 0 1px var(--smooth-ring-color);
+    --smooth-shadow-ring-lg:
+      inset 0 0.5px 0 0 rgb(255 255 255 / 10%), 0 25px 50px 0 rgb(0 0 0 / 42%),
+      0 12px 24px 0 rgb(0 0 0 / 32%), 0 6px 12px 0 rgb(0 0 0 / 24%),
+      0 0 0 1px var(--smooth-ring-color);
+    --smooth-shadow-ring-2xl:
+      inset 0 0.5px 0 0 rgb(255 255 255 / 10%), 0 40px 80px 0 rgb(0 0 0 / 55%),
+      0 20px 40px 0 rgb(0 0 0 / 40%), 0 10px 20px 0 rgb(0 0 0 / 30%),
+      0 0 0 1px var(--smooth-ring-color);
+    --card-shadow: var(--smooth-shadow-ring-md);
+    --pane-shadow: var(--smooth-shadow-ring-lg);
   }
 }
 
@@ -209,11 +240,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
      (composer context, pills). */
   --inset-shadow-control-highlight: 0 1px rgb(255 255 255 / 16%);
   --inset-shadow-control-pressed: 0 1px rgb(0 0 0 / 8%);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  /* The composer's elevation: a soft drop pulled in under the surface, shared
-     by the composer, its context strip and attached banners. */
-  --shadow-composer: 0 1px 2px rgb(0 0 0 / 5%);
-  --shadow-composer-dark: 0 14px 32px -18px rgb(0 0 0 / 75%);
+  /* Grike stacked smooth shadow + hairline ring for the composer surface. */
+  --shadow-composer: var(--smooth-shadow-ring-md);
+  --shadow-composer-dark: var(--smooth-shadow-ring-md);
   /* Overlap the lower toolbar backdrop by one pixel to cover the composer seam. */
   --spacing-composer-seam: calc(var(--spacing) * 4 - 1px);
   /* Dark-mode shade where an attached surface meets the composer: 10px of
@@ -309,12 +340,13 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --color-sidebar-row-active: var(--contrast-sidebar-row-active);
   --color-sidebar-row-selected: var(--contrast-sidebar-row-selected);
   --color-sidebar-border: var(--contrast-sidebar-border);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
   @keyframes skeleton {
     /* The single loading-bar breath used by every skeleton: one opacity pulse
        per container, stepped so however many bars sit under it, the compositor
@@ -518,38 +550,18 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 }
 
 @utility dialog-glass {
-  background: color-mix(in srgb, var(--background) var(--glass-opacity), transparent);
-  @apply glass-backdrop;
-  border-color: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--contrast-foreground) 10%, transparent),
-    var(--foreground) var(--appearance-contrast-border-boost)
-  );
-  box-shadow: 0 24px 64px -24px rgb(0 0 0 / 65%);
-
-  @variant dark {
-    border-color: color-mix(
-      in srgb,
-      color-mix(in srgb, var(--color-white) 8%, transparent),
-      var(--foreground) var(--appearance-contrast-border-boost)
-    );
-    box-shadow:
-      inset 0 1px rgb(255 255 255 / 4%),
-      0 24px 72px -20px rgb(0 0 0 / 90%);
-  }
-
-  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    background: var(--popover) !important;
-  }
+  background: var(--popover);
+  border-color: transparent;
+  box-shadow: var(--smooth-shadow-ring-2xl);
 }
 
 @utility dialog-backdrop {
-  background: color-mix(in srgb, var(--background) 60%, transparent);
-  -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(4px));
-  backdrop-filter: var(--glass-backdrop-filter, blur(4px));
+  background: color-mix(in oklab, var(--background) 75%, transparent);
+  -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(12px));
+  backdrop-filter: var(--glass-backdrop-filter, blur(12px));
 
   @variant dark {
-    background: color-mix(in srgb, var(--background) 64%, transparent);
+    background: rgb(0 0 0 / 65%);
   }
 }
 
@@ -558,22 +570,57 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   @supports (color: oklch(from white l c h / 1)) {
     --dropdown-glass-surface: oklch(from var(--popover) l c h / 1);
   }
-  background: color-mix(
-    in srgb,
-    var(--dropdown-glass-surface) 18%,
-    color-mix(in srgb, var(--dropdown-glass-surface) var(--glass-opacity), transparent)
+  background: color-mix(in oklab, var(--dropdown-glass-surface) 82%, transparent);
+  -webkit-backdrop-filter: var(
+    --glass-backdrop-filter,
+    blur(var(--glass-blur)) saturate(var(--glass-saturation))
   );
-  -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur)));
-  backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur)));
-  border: 1px solid
-    color-mix(
-      in srgb,
-      color-mix(in srgb, var(--contrast-foreground) 10%, transparent),
-      var(--foreground) var(--appearance-contrast-border-boost)
+  backdrop-filter: var(
+    --glass-backdrop-filter,
+    blur(var(--glass-blur)) saturate(var(--glass-saturation))
+  );
+  border: 0;
+  box-shadow: var(--smooth-shadow-ring-lg);
+
+  @variant dark {
+    background: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--dropdown-glass-surface) 72%, white 7%) 92%,
+      transparent
     );
+  }
 
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     background: var(--dropdown-glass-surface) !important;
+  }
+}
+
+@utility active-lens {
+  background-color: var(--sidebar-row-active);
+}
+
+@utility workspace-card-shadow {
+  box-shadow: var(--card-shadow);
+}
+
+@keyframes grike-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+[data-context-menu="true"] {
+  animation: grike-menu-in 100ms var(--ease-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-context-menu="true"] {
+    animation: none;
   }
 }
 
@@ -692,6 +739,23 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   animation: var(--animate-spin);
   animation-play-state: var(--visible-animation-state, paused);
   will-change: var(--visible-animation-will-change, auto);
+}
+
+@keyframes agent-matrix-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@utility agent-matrix-cell {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: agent-matrix-pulse 1.2s steps(4) infinite;
+    animation-play-state: var(--visible-animation-state, running);
+  }
 }
 
 @keyframes live-activity-focus {
@@ -1242,49 +1306,48 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: var(--color-zinc-25);
-  --app-chrome-background: var(--background);
-  --toolbar-background: var(--app-chrome-background);
+  --radius: 0.625rem;
+  --background: oklch(0.988 0 0);
+  --app-chrome-background: oklch(0.927 0 0);
+  --toolbar-background: var(--background);
   --toolbar-foreground: var(--foreground);
   --toolbar-border: var(--border);
   --toolbar-control: var(--popover);
   --toolbar-control-foreground: var(--foreground);
   --toolbar-control-hover: var(--accent);
-  --surface-raised: color-mix(in srgb, var(--card) 20%, transparent);
-  --foreground: var(--color-zinc-900);
-  --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-zinc-900);
-  --primary: oklch(0.488 0.217 264);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-zinc-50);
-  --secondary-foreground: var(--color-zinc-800);
-  --muted: var(--color-zinc-50);
-  --muted-foreground: var(--color-zinc-500);
+  --surface-raised: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.47 0 0);
   --placeholder: var(--muted-foreground);
   --secondary-label: var(--muted-foreground);
   --icon-muted: var(--muted-foreground);
-  /* One step past the accent, so a user turn stands off the near-white canvas. */
-  --message-surface: color-mix(in srgb, var(--color-zinc-200) 55%, var(--color-zinc-100));
+  --message-surface: oklch(0.955 0 0);
   --message-foreground: var(--foreground);
   --message-action: var(--primary);
   --message-action-foreground: var(--primary-foreground);
-  --message-action-hover: color-mix(in srgb, var(--primary) 90%, var(--background));
-  --accent: var(--color-zinc-100);
-  --accent-foreground: var(--color-zinc-900);
-  --error: var(--color-red-500);
-  --error-foreground: var(--color-red-700);
+  --message-action-hover: color-mix(in oklab, var(--primary) 88%, var(--background));
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --error: oklch(0.577 0.245 27.325);
+  --error-foreground: oklch(0.5 0.21 27.325);
   --tool-error-icon: var(--error);
-  --error-surface: color-mix(in srgb, var(--error) 8%, transparent);
+  --error-surface: color-mix(in oklab, var(--error) 8%, transparent);
   --destructive: var(--error);
-  --border: var(--color-zinc-200);
-  --input: var(--color-zinc-300);
-  --ring: var(--primary);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
   --destructive-foreground: var(--error-foreground);
-  --info: var(--color-blue-500);
-  --info-foreground: var(--color-blue-700);
+  --info: oklch(0.588 0.158 241.966);
+  --info-foreground: oklch(0.48 0.145 241.966);
   /* Read aloud: a soft wash on the block being read and a strong one on the spoken word. */
   --read-aloud-block: color-mix(in srgb, var(--info) 9%, transparent);
   --read-aloud-word: color-mix(in srgb, var(--info) 32%, transparent);
@@ -1292,123 +1355,129 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --guest: var(--color-fuchsia-500);
   --guest-foreground: var(--color-fuchsia-600);
   --guest-surface: color-mix(in srgb, var(--guest) 14%, var(--message-surface));
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-700);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-700);
-  --warning-surface: color-mix(in srgb, var(--warning) 8%, transparent);
+  --success: oklch(0.596 0.145 163.225);
+  --success-foreground: oklch(0.46 0.13 163.225);
+  --warning: oklch(0.666 0.179 58.318);
+  --warning-foreground: oklch(0.52 0.15 58.318);
+  --warning-surface: color-mix(in oklab, var(--warning) 8%, transparent);
   --update: var(--primary);
   --update-foreground: var(--primary);
-  /* Keep every sidebar primitive on the same light surface hierarchy, including
-     portaled mobile sheets and settings navigation outside the app sidebar. */
-  --sidebar: var(--color-zinc-50);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-muted-foreground: var(--muted-foreground);
-  --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
-  --sidebar-row-active: var(--color-white);
-  --sidebar-row-selected: var(--color-white);
-  --sidebar-border: var(--border);
+  /* Grike neutral stone sidebar framing the elevated workspace card. */
+  --sidebar: oklch(0.927 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-muted-foreground: oklch(0.47 0 0);
+  --sidebar-control-surface: oklch(0.89 0 0);
+  --sidebar-row-hover: oklch(0.895 0 0);
+  --sidebar-row-active: oklch(0.87 0 0);
+  --sidebar-row-selected: oklch(0.885 0 0);
+  --sidebar-border: oklch(0.87 0 0);
   --sidebar-stage-fade: var(--sidebar);
-  --code-background: color-mix(in srgb, var(--card) 90%, var(--background));
+  --code-background: oklch(0.97 0 0);
   --code-foreground: var(--foreground);
   --terminal-background: var(--background);
   --terminal-foreground: var(--foreground);
-  --terminal-cursor: rgb(38 56 78);
-  --terminal-selection-background: rgb(37 63 99 / 20%);
+  --terminal-cursor: oklch(0.205 0 0);
+  --terminal-selection-background: oklch(0.145 0 0 / 16%);
 
   @variant dark {
     color-scheme: dark;
-    /* The canvas is true black, matching the sidebar. Raised surfaces keep the tone they had
-       over neutral-950, so cards, popovers, and the composer still lift. Borders and hover
-       states provide separation without milky gray fills. */
-    --background: #000;
-    --surface-raised: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --foreground: var(--color-neutral-100);
-    --card: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --card-foreground: var(--color-neutral-100);
-    --popover: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --popover-foreground: var(--color-neutral-100);
-    --primary: oklch(0.571 0.21 264);
-    --secondary: --alpha(var(--color-white) / 3%);
-    --secondary-foreground: var(--color-neutral-100);
-    --muted: --alpha(var(--color-white) / 3%);
-    --muted-foreground: var(--color-neutral-400);
-    --accent: --alpha(var(--color-white) / 4%);
-    --accent-foreground: var(--color-neutral-100);
-    /* A user turn sits above the composer tone, level with the selected sidebar row. */
-    --message-surface: color-mix(in srgb, var(--color-neutral-950) 92%, var(--color-white));
-    --error: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
-    --error-foreground: var(--color-red-400);
+    /* Pure Grike monochrome dark palette: oklch(0.13) canvas, oklch(0.18) cards/sidebar, neutral ink primary. */
+    --background: oklch(0.13 0 0);
+    --app-chrome-background: oklch(0.18 0 0);
+    --toolbar-background: var(--background);
+    --surface-raised: oklch(0.18 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.18 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.18 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.95 0 0);
+    --primary-foreground: oklch(0.145 0 0);
+    --secondary: oklch(0.274 0.006 286.033);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --message-surface: oklch(0.2 0 0);
+    --message-action-hover: color-mix(in oklab, var(--primary) 88%, var(--background));
+    --error: oklch(0.704 0.191 22.216);
+    --error-foreground: oklch(0.76 0.175 22.216);
     --tool-error-icon: #fca5a5;
-    --error-surface: color-mix(in srgb, var(--error) 16%, transparent);
-    --border: --alpha(var(--color-white) / 8%);
-    --input: --alpha(var(--color-white) / 11%);
-    --info-foreground: var(--color-blue-400);
+    --error-surface: color-mix(in oklab, var(--error) 16%, transparent);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --info: oklch(0.746 0.16 232.661);
+    --info-foreground: oklch(0.78 0.15 232.661);
     --read-aloud-block: color-mix(in srgb, var(--info) 22%, transparent);
     --read-aloud-word: color-mix(in srgb, var(--info) 55%, transparent);
     --guest-foreground: var(--color-fuchsia-300);
-    --success-foreground: var(--color-emerald-400);
-    --warning-foreground: var(--color-amber-400);
-    --warning-surface: color-mix(in srgb, var(--warning) 16%, transparent);
-    --update-foreground: var(--color-blue-400);
-    --sidebar: var(--card);
-    --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: var(--accent);
-    --sidebar-row-active: var(--accent);
-    --sidebar-row-selected: var(--muted);
-    --sidebar-stage-fade: var(--card);
-    --terminal-cursor: rgb(180 203 255);
-    --terminal-selection-background: rgb(180 203 255 / 25%);
+    --success: oklch(0.765 0.177 163.223);
+    --success-foreground: oklch(0.8 0.165 163.223);
+    --warning: oklch(0.828 0.189 84.429);
+    --warning-foreground: oklch(0.85 0.175 84.429);
+    --warning-surface: color-mix(in oklab, var(--warning) 16%, transparent);
+    --update: var(--primary);
+    --update-foreground: var(--primary);
+    --sidebar: oklch(0.18 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-muted-foreground: oklch(0.708 0 0);
+    --sidebar-control-surface: oklch(0.24 0 0);
+    --sidebar-row-hover: oklch(0.235 0 0);
+    --sidebar-row-active: oklch(0.269 0 0);
+    --sidebar-row-selected: oklch(0.245 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-stage-fade: var(--sidebar);
+    --code-background: oklch(0.165 0 0);
+    --terminal-cursor: oklch(0.92 0 0);
+    --terminal-selection-background: oklch(1 0 0 / 18%);
   }
 }
 
-/* Keep both sidebar implementations (default and legacy) on the same quiet
-   zinc hierarchy: zinc-50 navigation, zinc-25 hover, and white selected/raised
-   surfaces. */
+/* Keep sidebar chrome aligned with Grike's flat-matte neutral palette. */
 [data-app-sidebar] {
-  --background: var(--color-zinc-25);
-  --foreground: var(--color-zinc-900);
-  --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
-  --accent: var(--color-zinc-100);
-  --accent-foreground: var(--color-zinc-900);
-  --muted: var(--color-zinc-50);
-  --muted-foreground: var(--color-zinc-500);
-  --border: var(--color-zinc-200);
-  --input: var(--color-zinc-300);
-  --sidebar: var(--color-zinc-50);
-  --sidebar-foreground: var(--color-zinc-900);
-  --sidebar-muted-foreground: var(--color-zinc-500);
-  --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
-  --sidebar-row-active: var(--color-white);
-  --sidebar-row-selected: var(--color-white);
-  --sidebar-border: var(--color-zinc-200);
+  --background: oklch(0.988 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --accent: oklch(0.87 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --border: oklch(0.87 0 0);
+  --input: oklch(0.87 0 0);
+  --sidebar: oklch(0.927 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-muted-foreground: oklch(0.47 0 0);
+  --sidebar-control-surface: oklch(0.89 0 0);
+  --sidebar-row-hover: oklch(0.895 0 0);
+  --sidebar-row-active: oklch(0.87 0 0);
+  --sidebar-row-selected: oklch(0.885 0 0);
+  --sidebar-border: oklch(0.87 0 0);
   --sidebar-stage-fade: var(--sidebar);
 
   @variant dark {
-    --background: #000;
-    --foreground: #f1f3f7;
-    --card: #000;
+    --background: oklch(0.13 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.18 0 0);
     --card-foreground: var(--foreground);
-    --accent: #191a1d;
-    --accent-foreground: #f7f9ff;
-    --muted: #0a0a0a;
-    --muted-foreground: #a3a3a3;
-    --border: rgb(255 255 255 / 8%);
-    --input: rgb(255 255 255 / 18%);
-    --sidebar: var(--card);
-    --sidebar-foreground: var(--foreground);
-    --sidebar-muted-foreground: var(--muted-foreground);
-    --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: color-mix(in srgb, var(--contrast-foreground) 8%, transparent);
-    --sidebar-row-active: color-mix(in srgb, var(--contrast-foreground) 11%, transparent);
-    --sidebar-row-selected: color-mix(in srgb, var(--contrast-foreground) 7%, transparent);
-    --sidebar-border: var(--border);
-    --sidebar-stage-fade: var(--card);
-    /* Row metadata sits a step below read titles (75% white). */
-    --secondary-label: #8f8f8f;
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --sidebar: oklch(0.18 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-muted-foreground: oklch(0.708 0 0);
+    --sidebar-control-surface: oklch(0.24 0 0);
+    --sidebar-row-hover: oklch(0.235 0 0);
+    --sidebar-row-active: oklch(0.269 0 0);
+    --sidebar-row-selected: oklch(0.245 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-stage-fade: var(--sidebar);
+    --secondary-label: oklch(0.62 0 0);
   }
 }
 
@@ -1876,21 +1945,24 @@ body {
   /* Reference the theme token (not a literal stack) so the Settings ->
      Appearance runtime override of --font-sans reaches all interface text. */
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   margin: 0;
   padding: 0;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
 }
 
 [data-preview-url-input],
 [data-script-command-input] {
   font-variant-ligatures: none;
-}
-
-/* Lighter default icon stroke. In the base layer so stroke-* utilities still win; any
-   CSS beats lucide's stroke-width="2" attribute. */
-@layer base {
-  :where(svg.lucide[stroke-width="2"]) {
-    stroke-width: 1.75;
-  }
 }
 
 html,

@@ -167,32 +167,54 @@ export function MediaActions({
         typeof navigator !== "undefined" &&
         Boolean(focusedClipboard()?.write) &&
         typeof ClipboardItem !== "undefined";
-      const items: ContextMenuItem<MediaActionId>[] = [];
-      if (reference?.kind === "file") {
-        items.push({ id: "copy-full-path", label: m(msg("Copy full path")) });
-        if (reference.relativePath)
-          items.push({ id: "copy-relative-path", label: m(msg("Copy relative path")) });
-      } else if (reference?.kind === "url") {
-        items.push({ id: "copy-url", label: m(msg("Copy URL")) });
-      }
-      if (source.onOpenFile)
-        items.push({
+      const primaryItems: ContextMenuItem<MediaActionId>[] = [];
+      if (source.onOpenFile) {
+        primaryItems.push({
           id: "open-file",
           label: m(msg("Open in file viewer")),
+          icon: "eye",
           disabled: !canReadMedia,
         });
-      items.push({
+      }
+      primaryItems.push({
         id: "save",
         label: isImage ? m(msg("Save image")) : m(msg("Save video")),
+        icon: "download",
         disabled: unavailable,
       });
+
+      const copyItems: ContextMenuItem<MediaActionId>[] = [];
       if (source.kind === "image") {
-        items.push({
+        copyItems.push({
           id: "copy-image",
           label: m(msg("Copy image")),
+          icon: "image",
           disabled: unavailable || !canCopyImage,
         });
       }
+      if (reference?.kind === "file") {
+        if (reference.relativePath) {
+          copyItems.push({
+            id: "copy-relative-path",
+            label: m(msg("Copy relative path")),
+            icon: "copy",
+          });
+        }
+        copyItems.push({
+          id: "copy-full-path",
+          label: m(msg("Copy full path")),
+          icon: "folder",
+        });
+      } else if (reference?.kind === "url") {
+        copyItems.push({ id: "copy-url", label: m(msg("Copy URL")), icon: "link" });
+      }
+
+      const items: ContextMenuItem<MediaActionId>[] = [
+        ...primaryItems,
+        ...copyItems.map((item, index) =>
+          index === 0 && primaryItems.length > 0 ? { ...item, separatorBefore: true } : item,
+        ),
+      ];
 
       const action = await api.contextMenu.show(items, position, menuSource);
       if (!action) return;

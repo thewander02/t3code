@@ -15,7 +15,7 @@ import {
   MousePointerClickIcon,
   QuoteIcon,
   TerminalIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import type { ReactElement, ReactNode } from "react";
 
 import { splitPromptIntoComposerSegments } from "@t3tools/client-runtime/composer-editor/mentions";

@@ -62,7 +62,7 @@ import {
   Undo2Icon,
   UnplugIcon,
   XIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import {
   memo,
   Fragment,
@@ -550,6 +550,7 @@ function SnoozeMenuButton(props: {
                 onDismissWoke();
               }}
             >
+              <AlarmClockOffIcon />
               <T>Dismiss Woke notification</T>
             </MenuItem>
             <MenuSeparator />
@@ -570,6 +571,7 @@ function SnoozeMenuButton(props: {
               if (picked) onSnooze(picked);
             }}
           >
+            <ClockIcon />
             {preset.label}
             <MenuItemDetail>{preset.whenLabel}</MenuItemDetail>
           </MenuItem>
@@ -582,6 +584,7 @@ function SnoozeMenuButton(props: {
             if (choice) onSnooze(choice);
           }}
         >
+          <AlarmClockIcon />
           <T>Custom…</T>
         </MenuItem>
       </MenuPopup>
@@ -1305,12 +1308,12 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   };
 
   const rowSurfaceClassName = cn(
-    "group/sidebar-row relative w-full cursor-pointer overflow-hidden rounded-md text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+    "group/sidebar-row relative w-full cursor-pointer overflow-hidden rounded-xl text-left outline-none select-none transition-[background-color,color,box-shadow] duration-150 ease-standard focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
     variantAction === "unsettle" &&
       !props.isActive &&
       "[&:not(:hover):not(:focus-within)_*:not(.live-activity-focus_*)]:text-secondary-label",
     props.isActive
-      ? "bg-sidebar-row-active text-sidebar-foreground light:ring-1 light:ring-inset light:ring-sidebar-border/70 forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
+      ? "active-lens text-sidebar-foreground forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
       : isSelected || props.sweepAction !== null
         ? "bg-sidebar-row-selected text-sidebar-foreground light:ring-1 light:ring-inset light:ring-sidebar-border/70"
         : hasUnsentDraft

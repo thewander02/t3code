@@ -231,6 +231,15 @@ catalogs:
     '@formatjs/intl-pluralrules':
       specifier: 5.4.6
       version: 5.4.6
+    '@hugeicons-pro/core-stroke-rounded':
+      specifier: 4.5.0
+      version: 4.5.0
+    '@hugeicons/react':
+      specifier: 1.1.11
+      version: 1.1.11
+    '@hugeicons/react-native':
+      specifier: 1.0.18
+      version: 1.0.18
     '@noble/curves':
       specifier: 1.9.1
       version: 1.9.1
@@ -674,6 +683,12 @@ importers:
       '@formatjs/intl-pluralrules':
         specifier: 'catalog:'
         version: 5.4.6
+      '@hugeicons-pro/core-stroke-rounded':
+        specifier: 'catalog:'
+        version: 4.5.0
+      '@hugeicons/react-native':
+        specifier: 'catalog:'
+        version: 1.0.18(react-native-svg@15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@legendapp/list':
         specifier: 3.9.0
         version: 3.9.0(patch_hash=3dc242f478d91f79c29691d2ef19f55dc74b0744fa2a56080a9af166ef0f886c)(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -719,9 +734,6 @@ importers:
       '@t3tools/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@tabler/icons-react-native':
-        specifier: ^3.44.0
-        version: 3.44.0(react-native-svg@15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react@19.3.0)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1394,6 +1406,12 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
         version: 5.3.0
+      '@hugeicons-pro/core-stroke-rounded':
+        specifier: 'catalog:'
+        version: 4.5.0
+      '@hugeicons/react':
+        specifier: 'catalog:'
+        version: 1.1.11(react@19.3.0)
       '@legendapp/list':
         specifier: 3.9.0
         version: 3.9.0(patch_hash=3dc242f478d91f79c29691d2ef19f55dc74b0744fa2a56080a9af166ef0f886c)(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -1502,9 +1520,6 @@ importers:
       katex:
         specifier: ^0.18.2
         version: 0.18.10
-      lucide-react:
-        specifier: ^0.564.0
-        version: 0.564.0(react@19.3.0)
       parse5:
         specifier: 8.0.1
         version: 8.0.1
@@ -1817,6 +1832,9 @@ importers:
 
   packages/client-runtime:
     dependencies:
+      '@hugeicons-pro/core-stroke-rounded':
+        specifier: 'catalog:'
+        version: 4.5.0
       '@pierre/diffs':
         specifier: 1.7.0-beta.4
         version: 1.7.0-beta.4(patch_hash=5eae399aa4f300d5c757e3bb1a3d17bb2425f338aafcd71f21cfe34cb5e63389)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1919,9 +1937,6 @@ importers:
       jszip:
         specifier: 3.10.1
         version: 3.10.1
-      lucide:
-        specifier: 0.564.0
-        version: 0.564.0
       three:
         specifier: 0.180.0
         version: 0.180.0
@@ -5236,6 +5251,21 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
+  '@hugeicons-pro/core-stroke-rounded@4.5.0':
+    resolution: {integrity: sha512-EcbiHlF1vQlH1YI6tO/kL9hvaL7xFJ4961HiRF/c4mIo3U99u2Bh14ByvsOy77rWCQXFXjDv7JyFNOyQoOXZ5A==}
+
+  '@hugeicons/react-native@1.0.18':
+    resolution: {integrity: sha512-rh09n2m+XIDl4CoLlUJtjqJGTLyTOHW9zox9MtWT//eBLTmaFqBDBMrP5UG1lINFmKzv9wxTYZ8cN1Qoa02X2g==}
+    peerDependencies:
+      react: '>=16.0.0'
+      react-native: '>=0.60.0'
+      react-native-svg: 15.16.1
+
+  '@hugeicons/react@1.1.11':
+    resolution: {integrity: sha512-Y5Ric97LUUqLG90nGruzqRtmZqid1V2QvvCaTZ7bHRs8ahmHLBCVBPc01mhwNaGSiyuAwv33DMd9kkuKmHut3Q==}
+    peerDependencies:
+      react: '>=16.0.0'
+
   '@iarna/toml@2.2.5':
     resolution: {integrity: sha512-trnsAYxU3xnS1gPHPyU961coFyLkh4gAD/0zQ5mymY4yOZ+CYvsPqUbOFSw0aDM4y0tV7tiFxL/1XfXPNC6IPg==}
 
@@ -7878,15 +7908,6 @@ packages:
 
   '@t3tools/mobile-terminal-native@file:apps/mobile/modules/t3-terminal':
     resolution: {directory: apps/mobile/modules/t3-terminal, type: directory}
-
-  '@tabler/icons-react-native@3.44.0':
-    resolution: {integrity: sha512-/Ppp68bpl9vQQsI/c+YiDC9dnLq4JUo0YI5qP72OQMC1WmCaRzdYn3CU79q01M2L3MfXO9a8WctWN8ay1Odkow==}
-    peerDependencies:
-      react: '>= 16.5.1'
-      react-native-svg: 15.16.1
-
-  '@tabler/icons@3.44.0':
-    resolution: {integrity: sha512-Wn0AOZG9sg0L+bjfMqq4eNhC6pQjIrk94LvvWYNYkY8KH8wC3YILRzQlrnVJc4FUeMxH/AK97QsYCX35H3LndA==}
 
   '@tailwindcss/node@4.3.3':
     resolution: {integrity: sha512-/T8IKEsf9VTU6tLjgC7+sv2mOPtQxzE2jMw7u4Tt40Tx+QSZxpzh95/H6cMKoja9XuW7iMdLJYBB0o9G1CaAgg==}
@@ -12220,14 +12241,6 @@ packages:
 
   lru_map@0.4.1:
     resolution: {integrity: sha512-I+lBvqMMFfqaV8CJCISjI3wbjmwVu/VyOoU7+qtu9d7ioW5klMgsTTiUOUp+DJvfTTzKXoPbyC6YfgkNcyPSOg==}
-
-  lucide-react@0.564.0:
-    resolution: {integrity: sha512-JJ8GVTQqFwuliifD48U6+h7DXEHdkhJ/E87kksGByII3qHxtPciVb8T8woQONHBQgHVOl7rSMrrip3SeVNy7Fg==}
-    peerDependencies:
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  lucide@0.564.0:
-    resolution: {integrity: sha512-FasyXKHWon773WIl3HeCQpd5xS6E0aLjqxiQStlHNKktni+HDncc1sqY+6vRUbCfmDsIaKQz43EEQLAUDLZO0g==}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -17904,6 +17917,18 @@ snapshots:
     dependencies:
       hono: 4.13.17
 
+  '@hugeicons-pro/core-stroke-rounded@4.5.0': {}
+
+  '@hugeicons/react-native@1.0.18(react-native-svg@15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-svg: 15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+
+  '@hugeicons/react@1.1.11(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+
   '@iarna/toml@2.2.5': {}
 
   '@iconify-json/lucide@1.2.163':
@@ -19687,14 +19712,6 @@ snapshots:
       react-native: 0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
 
   '@t3tools/mobile-terminal-native@file:apps/mobile/modules/t3-terminal': {}
-
-  '@tabler/icons-react-native@3.44.0(react-native-svg@15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react@19.3.0)':
-    dependencies:
-      '@tabler/icons': 3.44.0
-      react: 19.3.0
-      react-native-svg: 15.16.1(patch_hash=97176e038999aa0812084a77d377c1608f734b186a50529b6b7abec74eff49d8)(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
-
-  '@tabler/icons@3.44.0': {}
 
   '@tailwindcss/node@4.3.3':
     dependencies:
@@ -24748,12 +24765,6 @@ snapshots:
       yallist: 4.0.0
 
   lru_map@0.4.1: {}
-
-  lucide-react@0.564.0(react@19.3.0):
-    dependencies:
-      react: 19.3.0
-
-  lucide@0.564.0: {}
 
   lz-string@1.5.0: {}
 

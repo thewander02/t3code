@@ -1,7 +1,8 @@
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
 import type { PullRequestActor } from "@t3tools/contracts";
-import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
+import { HugeiconsIcon } from "@hugeicons/react-native";
+import TriangleAlertIcon from "@hugeicons-pro/core-stroke-rounded/TriangleAlertIcon";
 import { Image } from "expo-image";
 import { useGT, select } from "gt-react-native";
 import { View } from "react-native";
@@ -45,9 +46,20 @@ export function PullRequestConflictBadge(props: { readonly surfaceClassName: str
   const { color: surface } = useResolveClassNames(props.surfaceClassName);
   return (
     <View pointerEvents="none" className="absolute -right-1 -bottom-1">
-      <IconAlertTriangle size={15} strokeWidth={2.5} color={surface} fill={surface} />
+      <HugeiconsIcon
+        icon={TriangleAlertIcon}
+        size={15}
+        strokeWidth={2.5}
+        color={typeof surface === "string" ? surface : undefined}
+        fill={typeof surface === "string" ? surface : undefined}
+      />
       <View className="absolute inset-0">
-        <IconAlertTriangle size={15} strokeWidth={2.5} color={color} />
+        <HugeiconsIcon
+          icon={TriangleAlertIcon}
+          size={15}
+          strokeWidth={2.5}
+          color={typeof color === "string" ? color : undefined}
+        />
       </View>
     </View>
   );

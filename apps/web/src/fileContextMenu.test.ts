@@ -71,6 +71,7 @@ describe("useFileContextMenu", () => {
       {
         id: "open-with",
         label: "Open with",
+        icon: "external-link",
         children: [{ id: "editor:vscode", label: "VS Code" }],
       },
     ]);

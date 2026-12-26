@@ -3,7 +3,7 @@ import { type EnvironmentPullRequestEntry } from "@t3tools/client-runtime/pull-r
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { T, useMessages } from "gt-react";
-import { EyeIcon, SearchIcon, type LucideIcon } from "lucide-react";
+import { EyeIcon, SearchIcon, type AppIcon } from "~/lib/icons";
 import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat";
 import { PullRequestStackPopover } from "./PullRequestStackPopover";
 import {
@@ -78,7 +78,7 @@ function PullRequestRowStatusWord({
   toneClassName,
   children,
 }: {
-  Icon: LucideIcon | PullRequestGlyphIcon;
+  Icon: AppIcon | PullRequestGlyphIcon;
   toneClassName?: string;
   children: ReactNode;
 }) {

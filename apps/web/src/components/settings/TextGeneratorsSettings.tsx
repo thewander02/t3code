@@ -13,7 +13,7 @@ import { AsyncResult } from "effect/reactivity";
 import { formatEnvironmentQueryError } from "~/state/query";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { CheckIcon, MoreVertical, PlusIcon, ServerIcon } from "lucide-react";
+import { CheckIcon, MoreVerticalIcon as MoreVertical, PlusIcon, ServerIcon } from "~/lib/icons";
 import { useId, useState } from "react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 

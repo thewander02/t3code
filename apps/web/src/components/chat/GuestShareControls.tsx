@@ -12,7 +12,7 @@ import {
   type ThreadGuestShare,
 } from "@t3tools/contracts";
 import { msg, T, useGT, plural, part } from "gt-react";
-import { CheckIcon, CopyIcon, UserIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, UserIcon } from "~/lib/icons";
 import { useState } from "react";
 import { Atom } from "effect/reactivity";
 

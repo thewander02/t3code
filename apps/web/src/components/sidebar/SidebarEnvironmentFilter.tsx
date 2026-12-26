@@ -1,6 +1,6 @@
 import type { EnvironmentId, EnvironmentMachineKind } from "@t3tools/contracts";
 import { useGT } from "gt-react";
-import { ChevronDownIcon, ChevronUpIcon, ServerIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, ServerIcon } from "~/lib/icons";
 import { useId, useState } from "react";
 
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";

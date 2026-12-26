@@ -72,6 +72,7 @@ export interface FileContextMenuCapabilities {
 
 function buildFileContextMenuItems(input: {
   readonly hasAbsolutePath: boolean;
+  readonly isDirectory?: boolean;
   readonly capabilities: FileContextMenuCapabilities;
   readonly editorIcons: ReadonlyMap<EditorId, string>;
   readonly resolve: MessageResolver;
@@ -82,14 +83,14 @@ function buildFileContextMenuItems(input: {
     items.push({
       id: "open",
       label: input.resolve(msg({ context: "verb, opens a file" })`Open`),
-      icon: "pencil",
+      icon: input.isDirectory ? "folder-open" : "file-text",
     });
   }
   if (input.capabilities.revealLabel !== undefined) {
     items.push({
       id: "reveal-in-folder",
       label: input.capabilities.revealLabel,
-      icon: "folder-tree",
+      icon: "folder-open",
     });
   }
   const editorIds = input.capabilities.editorIds.filter((id) => id !== "file-manager");
@@ -97,6 +98,7 @@ function buildFileContextMenuItems(input: {
     items.push({
       id: "open-with",
       label: input.resolve(msg("Open with")),
+      icon: "external-link",
       children: editorIds.map((editorId) => {
         const iconImage = input.editorIcons.get(editorId);
         return {
@@ -206,6 +208,7 @@ export function useFileContextMenu(environmentId: EnvironmentId | null) {
     const api = readLocalApi();
     const items = buildFileContextMenuItems({
       hasAbsolutePath: resolveFileContextMenuAbsolutePath(target) !== null,
+      isDirectory: target.isDirectory === true,
       capabilities,
       editorIcons,
       resolve,
@@ -220,6 +223,7 @@ export function useFileContextMenu(environmentId: EnvironmentId | null) {
     buildItems: (target: FileContextMenuTarget) =>
       buildFileContextMenuItems({
         hasAbsolutePath: resolveFileContextMenuAbsolutePath(target) !== null,
+        isDirectory: target.isDirectory === true,
         capabilities,
         editorIcons,
         resolve,

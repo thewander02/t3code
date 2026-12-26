@@ -39,7 +39,7 @@ import {
   MessageSquareIcon,
   PanelRightIcon,
   TriangleAlertIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import {
   lazy,
   Suspense,

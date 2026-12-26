@@ -1,5 +1,6 @@
 import type { OrchestrationV2PlanStep } from "@t3tools/contracts";
-import { CheckIcon, ChevronDownIcon, CircleDotIcon, CircleIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, CircleIcon } from "~/lib/icons";
+import { AgentActivityGlyph } from "./AgentActivityGlyph";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { useState } from "react";
 
@@ -31,13 +32,32 @@ export function ThreadDetailsTasks({
     plan.steps.find((step) => step.status === "running") ??
     plan.steps.find((step) => step.status === "pending");
   const count = (
-    <span
-      className={cn(
-        "text-2xs font-medium tabular-nums",
-        done === plan.steps.length ? "text-success-foreground" : "text-muted-foreground",
-      )}
-    >
-      {done}/{plan.steps.length}
+    <span className="inline-flex items-center gap-1.5">
+      {plan.steps.length <= 12 ? (
+        <span aria-hidden="true" className="flex items-center gap-0.5">
+          {plan.steps.map((step) => (
+            <span
+              key={step.id}
+              className={cn(
+                "size-1.5 rounded-full transition-colors duration-200",
+                step.status === "completed"
+                  ? "bg-foreground/75"
+                  : step.status === "running"
+                    ? "bg-foreground/45 ring-1 ring-foreground/40"
+                    : "bg-muted-foreground/25",
+              )}
+            />
+          ))}
+        </span>
+      ) : null}
+      <span
+        className={cn(
+          "text-2xs font-medium tabular-nums",
+          done === plan.steps.length ? "text-foreground" : "text-muted-foreground",
+        )}
+      >
+        {done}/{plan.steps.length}
+      </span>
     </span>
   );
 
@@ -104,7 +124,7 @@ export function ThreadDetailsTasks({
               {step.status === "completed" ? (
                 <CheckIcon />
               ) : step.status === "running" ? (
-                <CircleDotIcon />
+                <AgentActivityGlyph kind="thinking" className="size-3 text-foreground" />
               ) : (
                 <CircleIcon />
               )}

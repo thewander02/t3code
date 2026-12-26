@@ -26,7 +26,7 @@ import {
   FolderGitIcon,
   PinOffIcon,
   PlusIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import { useMessages, msg, T, useGT } from "gt-react";
 import { memo, useState } from "react";
 
@@ -42,7 +42,7 @@ import { useThreadRepositoryPins, useThreadRepositoryPinsStore } from "~/threadR
 import { GitActionsControl } from "../GitActionsControl";
 import { Menu, MenuItem, MenuItemLabel, MenuPopup, MenuTrigger } from "../ui/menu";
 import { stackedThreadToast, toastManager } from "../ui/toast";
-import { useDiffTotalFormat } from "./DiffStatLabel";
+import { DiffStatBlocks, useDiffTotalFormat } from "./DiffStatLabel";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import {
   THREAD_DETAILS_PANEL_CHEVRON_CLASS,
@@ -144,7 +144,7 @@ const RepositorySection = memo(function RepositorySection(props: {
                 <span
                   role="group"
                   aria-label={gt`${{ additions: summary.insertions }} additions, ${{ deletions: summary.deletions }} deletions`}
-                  className="flex items-baseline gap-2"
+                  className="flex items-center gap-1.5"
                 >
                   <span aria-hidden="true" className="text-diff-addition-foreground">
                     +{formatDiffTotal(summary.insertions)}
@@ -152,6 +152,7 @@ const RepositorySection = memo(function RepositorySection(props: {
                   <span aria-hidden="true" className="text-diff-deletion-foreground">
                     -{formatDiffTotal(summary.deletions)}
                   </span>
+                  <DiffStatBlocks additions={summary.insertions} deletions={summary.deletions} />
                 </span>
               ) : null}
             </span>

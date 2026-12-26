@@ -50,7 +50,7 @@ import {
   ExternalLinkIcon,
   XIcon,
   RotateCcwIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
 import { Button, InlineButton } from "../ui/button";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
@@ -84,6 +84,9 @@ import {
   toolIconAcceptsTint,
   ToolActivityIconView,
 } from "./TimelineToolActivityIcon";
+import { AgentActivityGlyph, resolveAgentActivityKind } from "./AgentActivityGlyph";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { PierreEntryIcon } from "./PierreEntryIcon";
 import {
   workToneIconClassName,
   workEntryRawCommand,
@@ -746,16 +749,31 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       wrapLabel={wrapLabel}
       icon={
         <span
-          className={iconWrapperClass}
+          className={cn(
+            iconWrapperClass,
+            workEntry.toolLifecycleStatus === "inProgress" &&
+              !showFailedIndicator &&
+              "text-foreground",
+          )}
           role={showFailedIndicator ? "img" : undefined}
           aria-label={showFailedIndicator ? gt`Tool call failed` : undefined}
         >
-          <ToolActivityIconView
-            icon={entryToolIcon}
-            fallbackName={entryIconName}
-            className="block size-4 shrink-0 stroke-2"
-            muted
-          />
+          {workEntry.toolLifecycleStatus === "inProgress" &&
+          !showFailedIndicator &&
+          !entryToolIcon ? (
+            <AgentActivityGlyph
+              kind={resolveAgentActivityKind(entryIconName)}
+              active
+              className="size-3.5"
+            />
+          ) : (
+            <ToolActivityIconView
+              icon={entryToolIcon}
+              fallbackName={entryIconName}
+              className="block size-4 shrink-0 stroke-2"
+              muted
+            />
+          )}
         </span>
       }
       label={
@@ -811,6 +829,35 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
             ) : null}
             {mcpSignIn}
           </p>
+          {!expanded && workEntry.changedFiles && workEntry.changedFiles.length > 0 ? (
+            <div className="mt-1 flex flex-wrap items-center gap-1.5">
+              {workEntry.changedFiles.slice(0, 4).map((filePath) => {
+                const name = filePath.split(/[\\/]/).at(-1) || filePath;
+                return (
+                  <SharedTooltipTrigger
+                    key={filePath}
+                    render={
+                      <span className="inline-flex max-w-44 items-center gap-1 rounded-full border border-border/65 bg-card/85 px-2 py-0.5 text-2xs font-medium text-foreground/85 shadow-2xs" />
+                    }
+                    label={filePath}
+                  >
+                    <PierreEntryIcon
+                      pathValue={filePath}
+                      kind="file"
+                      theme={ctx.resolvedTheme}
+                      className="size-3 shrink-0"
+                    />
+                    <span className="truncate">{name}</span>
+                  </SharedTooltipTrigger>
+                );
+              })}
+              {workEntry.changedFiles.length > 4 ? (
+                <span className="text-2xs text-muted-foreground">
+                  +{workEntry.changedFiles.length - 4}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       }
       trailing={

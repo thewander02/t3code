@@ -422,6 +422,7 @@ import { useRightPanelSurfaceClose } from "../hooks/useRightPanelSurfaceClose";
 import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/ComposerBannerStack";
 import { modelFallbackBannerItem } from "./chat/ComposerUsageLimits";
 import { ComposerSurface } from "./chat/ComposerSurface";
+import { ComposerContextRing } from "./chat/ComposerContextRing";
 import { hasAvailableCompactionProvider } from "./chat/compaction.logic";
 import {
   deriveLatestContextWindowSnapshot,
@@ -4692,7 +4693,13 @@ export default function ChatView(props: ChatViewProps) {
                                   }
                                   availableEnvironments={logicalProjectEnvironments}
                                   {...(isServerThread
-                                    ? {}
+                                    ? activeContextWindow
+                                      ? {
+                                          trailing: (
+                                            <ComposerContextRing usage={activeContextWindow} />
+                                          ),
+                                        }
+                                      : {}
                                     : {
                                         trailing: (
                                           <ComposerContextPermissions

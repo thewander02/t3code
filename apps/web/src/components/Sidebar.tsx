@@ -78,7 +78,7 @@ import {
 } from "@t3tools/contracts";
 import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
 
-import { ArrowUpLeftIcon, ChevronDownIcon, PlusIcon } from "lucide-react";
+import { ArrowUpLeftIcon, ChevronDownIcon, PlusIcon } from "~/lib/icons";
 import {
   memo,
   useEffect,
@@ -1415,18 +1415,22 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       void (async () => {
         const clicked = await settlePromise(() =>
           api.contextMenu.show(
-            [
-              { id: "new-thread", label: gt`New thread` },
-              { id: "copy-path", label: gt`Copy path` },
-              ...(canPinProject(group)
-                ? [
-                    group.pinned
-                      ? { id: "unpin", label: gt`Unpin project`, icon: "pin-off" }
-                      : { id: "pin", label: gt`Pin project`, icon: "pin" },
-                  ]
-                : []),
-              { id: "project-settings", label: gt`Project settings`, icon: "settings" },
-            ],
+            joinMenuGroups([
+              [
+                { id: "new-thread", label: gt`New thread`, icon: "message-square-plus" },
+                ...(canPinProject(group)
+                  ? [
+                      group.pinned
+                        ? { id: "unpin", label: gt`Unpin project`, icon: "pin-off" }
+                        : { id: "pin", label: gt`Pin project`, icon: "pin" },
+                    ]
+                  : []),
+              ],
+              [
+                { id: "copy-path", label: gt`Copy path`, icon: "copy" },
+                { id: "project-settings", label: gt`Project settings`, icon: "settings" },
+              ],
+            ]),
             position,
             source,
           ),
@@ -3055,22 +3059,31 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               ...(unpinMenuItem
                 ? [{ ...unpinMenuItem, disabled: !canOperateThreads(pinnedSelectedThreads) }]
                 : []),
+              {
+                id: "settle",
+                label: gt`Settle (${{ count: settlingThreads.length }})`,
+                icon: "circle-check",
+                disabled: settlingThreads.length === 0 || !canOperateThreads(settlingThreads, true),
+              },
               ...(canSnoozeSelection
                 ? [
                     {
                       id: "snooze",
                       label: gt`Snooze (${{ count }})`,
+                      icon: "clock",
                       disabled: !canOperateThreads(selectedThreads, true),
                       children: [
                         ...snoozePresets.map((preset) => ({
                           id: `snooze:${preset.id}`,
                           label: preset.label,
                           detail: preset.whenLabel,
+                          icon: "clock",
                           disabled: !canOperateThreads(selectedThreads, true),
                         })),
                         {
                           id: "snooze:custom",
                           label: gt`Custom…`,
+                          icon: "timer",
                           separatorBefore: snoozePresets.length > 0,
                           disabled: !canOperateThreads(selectedThreads, true),
                         },
@@ -3078,16 +3091,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                     },
                   ]
                 : []),
-              {
-                id: "settle",
-                label: gt`Settle (${{ count: settlingThreads.length }})`,
-                disabled: settlingThreads.length === 0 || !canOperateThreads(settlingThreads, true),
-              },
               ...(markUnreadThreads.length > 0
                 ? [
                     {
                       id: "mark-unread",
                       label: gt`Mark unread (${{ count: markUnreadThreads.length }})`,
+                      icon: "mail-open",
                     },
                   ]
                 : []),
@@ -3118,6 +3127,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               {
                 id: "delete",
                 label: gt`Delete (${{ count }})`,
+                icon: "trash",
                 destructive: true,
                 disabled: !canOperateThreads(selectedThreads),
               },

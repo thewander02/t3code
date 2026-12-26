@@ -11,7 +11,7 @@ import {
 import type { ContextMenuSource, EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
 import { memo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { useGT, useMessages } from "gt-react";
-import { FolderIcon } from "lucide-react";
+import { FolderIcon } from "~/lib/icons";
 
 import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../contextMenuSource";
 import { readLocalApi } from "../../localApi";
@@ -267,21 +267,53 @@ export const MarkdownFileLink = memo(function MarkdownFileLink({
     try {
       const copyItems = markdownFileCopyMenuItems({ targetPath, workspaceRelativePath }, m);
       const openInDiff = resolveOpenInDiff?.() ?? null;
+      const openItems = [
+        ...(onOpenMedia
+          ? ([{ id: "preview-media", label: gt`Preview media`, icon: "eye" }] as const)
+          : []),
+        ...(openInDiff
+          ? ([{ id: "open-in-diff", label: gt`Open diff`, icon: "file-diff" }] as const)
+          : []),
+        ...(onOpen
+          ? ([
+              {
+                id: "open",
+                label: openInEditorMenuLabel,
+                icon: isDirectory ? "folder-open" : "file-text",
+              },
+            ] as const)
+          : []),
+        ...(onOpenInBrowser
+          ? ([
+              {
+                id: "open-in-browser",
+                label: gt`Open in integrated browser`,
+                icon: "globe",
+              },
+            ] as const)
+          : []),
+        ...(onReveal && revealLabel
+          ? ([{ id: "reveal", label: revealLabel, icon: "folder-open" }] as const)
+          : []),
+      ];
+      const trailingItems = [
+        ...copyItems.map(({ id, label }) => ({ id, label, icon: "copy" })),
+        ...(onDownload && !isDirectory
+          ? ([
+              {
+                id: "download",
+                label: gt({ context: "verb, saves a file" })`Download`,
+                icon: "download",
+              },
+            ] as const)
+          : []),
+      ];
       const clicked = await api.contextMenu.show(
         [
-          ...(onOpenMedia ? ([{ id: "preview-media", label: gt`Preview media` }] as const) : []),
-          ...(openInDiff ? ([{ id: "open-in-diff", label: gt`Open diff` }] as const) : []),
-          ...(onOpen ? ([{ id: "open", label: openInEditorMenuLabel }] as const) : []),
-          ...(onOpenInBrowser
-            ? ([{ id: "open-in-browser", label: gt`Open in integrated browser` }] as const)
-            : []),
-          ...(onReveal && revealLabel ? ([{ id: "reveal", label: revealLabel }] as const) : []),
-          ...(onDownload && !isDirectory
-            ? ([
-                { id: "download", label: gt({ context: "verb, saves a file" })`Download` },
-              ] as const)
-            : []),
-          ...copyItems.map(({ id, label }) => ({ id, label })),
+          ...openItems,
+          ...trailingItems.map((item, index) =>
+            index === 0 && openItems.length > 0 ? { ...item, separatorBefore: true } : item,
+          ),
         ] as const,
         position,
         source,

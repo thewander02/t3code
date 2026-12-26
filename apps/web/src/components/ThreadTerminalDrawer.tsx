@@ -16,14 +16,14 @@ import {
   type TerminalSessionState,
 } from "@t3tools/client-runtime/state/terminal";
 import {
-  Plus,
-  Square,
-  SquareSplitHorizontal,
-  SquareSplitVertical,
-  TerminalSquare,
-  Trash2,
-  X,
-} from "lucide-react";
+  PlusIcon as Plus,
+  SquareIcon as Square,
+  SquareSplitHorizontalIcon as SquareSplitHorizontal,
+  SquareSplitVerticalIcon as SquareSplitVertical,
+  TerminalSquareIcon as TerminalSquare,
+  Trash2Icon as Trash2,
+  XIcon as X,
+} from "~/lib/icons";
 import {
   AuthPreviewOperateScope,
   AuthFilesystemReadScope,
@@ -450,9 +450,18 @@ function terminalSelectionMenuItems(
     ...(options?.canAddToChat === false
       ? []
       : ([
-          { id: "add-to-chat", label: m(msg("Add to chat")) },
+          {
+            id: "add-to-chat",
+            label: m(msg("Add to chat")),
+            icon: "message-square-plus",
+          },
         ] satisfies ContextMenuItem<"add-to-chat">[])),
-    { id: "copy", label: m(msg("Copy")) },
+    {
+      id: "copy",
+      label: m(msg("Copy")),
+      icon: "copy",
+      ...(options?.canAddToChat === false ? {} : { separatorBefore: true }),
+    },
   ];
 }
 
@@ -470,9 +479,23 @@ function terminalContextMenuItems(
       ...item,
       disabled: !hasSelection,
     })),
-    { id: "paste", label: m(msg("Paste")), ...(options.readOnly ? { disabled: true } : {}) },
-    { id: "select-all", label: m(msg({ context: "select all terminal text" })`Select all`) },
-    { id: "scroll-to-bottom", label: m(msg("Jump to latest")) },
+    {
+      id: "paste",
+      label: m(msg("Paste")),
+      icon: "clipboard",
+      ...(options.readOnly ? { disabled: true } : {}),
+    },
+    {
+      id: "select-all",
+      label: m(msg({ context: "select all terminal text" })`Select all`),
+      icon: "select-all",
+    },
+    {
+      id: "scroll-to-bottom",
+      label: m(msg("Jump to latest")),
+      icon: "arrow-down",
+      separatorBefore: true,
+    },
   ];
 }
 

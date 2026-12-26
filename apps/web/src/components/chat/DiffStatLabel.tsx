@@ -29,13 +29,52 @@ export function useDiffTotalFormat(): (count: number) => string {
     count < 100_000 ? exact.format(count) : formatCompactDiffCount(count, decimal);
 }
 
+const DIFF_BLOCK_COUNT = 5;
+
+/** Five-block visual proportion bar for diff stats (Philip Pitus checkpoints / PR pill pattern). */
+export function DiffStatBlocks({
+  additions,
+  deletions,
+  className,
+}: {
+  readonly additions: number;
+  readonly deletions: number;
+  readonly className?: string;
+}) {
+  const total = additions + deletions;
+  if (total <= 0) return null;
+  let addBlocks = Math.round((additions / total) * DIFF_BLOCK_COUNT);
+  let delBlocks = Math.round((deletions / total) * DIFF_BLOCK_COUNT);
+  if (additions > 0 && addBlocks === 0) addBlocks = 1;
+  if (deletions > 0 && delBlocks === 0) delBlocks = 1;
+  while (addBlocks + delBlocks > DIFF_BLOCK_COUNT) {
+    if (addBlocks >= delBlocks) addBlocks -= 1;
+    else delBlocks -= 1;
+  }
+  const neutralBlocks = Math.max(0, DIFF_BLOCK_COUNT - addBlocks - delBlocks);
+  return (
+    <span aria-hidden="true" className={cn("inline-flex shrink-0 items-center gap-0.5", className)}>
+      {Array.from({ length: addBlocks }, (_, index) => (
+        <span key={`add-${index}`} className="size-1.5 rounded-xs bg-diff-addition-foreground/85" />
+      ))}
+      {Array.from({ length: delBlocks }, (_, index) => (
+        <span key={`del-${index}`} className="size-1.5 rounded-xs bg-diff-deletion-foreground/85" />
+      ))}
+      {Array.from({ length: neutralBlocks }, (_, index) => (
+        <span key={`neutral-${index}`} className="size-1.5 rounded-xs bg-muted-foreground/25" />
+      ))}
+    </span>
+  );
+}
+
 export const DiffStatLabel = memo(function DiffStatLabel(props: {
   additions: number;
   deletions: number;
   className?: string;
   layout?: "aligned" | "inline";
+  showBlocks?: boolean;
 }) {
-  const { additions, deletions, className, layout = "aligned" } = props;
+  const { additions, deletions, className, layout = "aligned", showBlocks = false } = props;
   const gt = useGT();
   const decimal = new Intl.NumberFormat(useFormattingLocale(), { maximumFractionDigits: 1 });
   return (
@@ -55,6 +94,7 @@ export const DiffStatLabel = memo(function DiffStatLabel(props: {
       <span aria-hidden="true" className="font-mono text-diff-deletion-foreground">
         -{formatCompactDiffCount(deletions, decimal)}
       </span>
+      {showBlocks ? <DiffStatBlocks additions={additions} deletions={deletions} /> : null}
     </span>
   );
 });

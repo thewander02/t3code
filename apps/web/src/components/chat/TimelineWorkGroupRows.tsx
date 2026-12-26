@@ -25,7 +25,8 @@ import { workEntryDisplayIndicatesToolFailure } from "../../session-logic";
 import ChatMarkdown from "../ChatMarkdown";
 import { escapeAsterisksOutsideMath } from "~/markdown/wordsHast";
 import { assetMediaActionsSource } from "./ChatMarkdownMedia";
-import { ChevronDownIcon, ChevronRightIcon, Minimize2Icon, XIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronRightIcon, XIcon } from "~/lib/icons";
+import { AgentActivityGlyph, resolveAgentActivityKind } from "./AgentActivityGlyph";
 import { Button } from "../ui/button";
 import { getVirtualizedScrollFadeClassName } from "../ui/scroll-area";
 import {
@@ -377,19 +378,18 @@ export function WorkDisclosure({
       data-scroll-anchor-ignore
       onClick={onToggle}
       aria-busy={loading}
-      className="flex min-w-0 cursor-pointer select-none items-center gap-1 rounded-md px-1 text-sm leading-relaxed text-muted-foreground tabular-nums transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70"
+      className="flex min-w-0 cursor-pointer select-none items-center gap-1.5 rounded-full px-2 py-0.5 text-sm leading-relaxed text-muted-foreground tabular-nums transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70"
     >
-      <span>
+      <Chevron className="size-3.5 shrink-0 opacity-75" />
+      <span className="flex items-center gap-1.5">
         {label}
         {!expanded && count > 0 ? (
-          <>
-            {" "}
-            ·{" "}
+          <span className="inline-flex items-center gap-1 rounded-full bg-secondary/80 px-1.5 py-px text-2xs font-medium text-foreground/85">
+            <AgentActivityGlyph kind="delegating" className="size-2.5" />
             {gt`${plural({ count }, { one: part`${{ count }} active agent`, other: part`${{ count }} active agents` })}`}
-          </>
+          </span>
         ) : null}
       </span>
-      <Chevron className="size-3.5 shrink-0" />
     </button>
   );
 }
@@ -484,7 +484,7 @@ function BackgroundWorktreeSetupChip({ snapshot }: { snapshot: WorktreeSetupSnap
 function CompactingLabel({ createdAt }: { createdAt: string | null }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <Minimize2Icon aria-hidden="true" className="size-3" />
+      <AgentActivityGlyph kind="compacting" className="size-3.5 text-foreground/80" />
       {createdAt ? (
         <span>
           <T>
@@ -580,7 +580,8 @@ function LiveActivityRow({
         toolIcon={toolIcon}
         failed={failed}
         announceFailure={failed}
-        active={animated && !shimmer}
+        active={animated}
+        shine={animated && !shimmer}
       />
       {showShimmer ? (
         <ActivityShimmerOverlay>
@@ -589,6 +590,7 @@ function LiveActivityRow({
             iconName={iconName}
             iconNode={iconNode}
             toolIcon={toolIcon}
+            active={animated}
             highlighted
           />
         </ActivityShimmerOverlay>
@@ -605,6 +607,7 @@ function LiveActivityContent({
   failed = false,
   announceFailure = false,
   active = false,
+  shine = false,
   highlighted = false,
 }: {
   label: ReactNode;
@@ -614,11 +617,13 @@ function LiveActivityContent({
   failed?: boolean;
   announceFailure?: boolean;
   active?: boolean;
+  shine?: boolean;
   highlighted?: boolean;
 }) {
   const gt = useGT();
   const showTrailingFailureMark =
     failed && iconName !== undefined && !toolIconAcceptsTint(toolIcon);
+  const useSemanticGlyph = active && !failed && !iconNode && !toolIcon && iconName !== undefined;
 
   return (
     <WorkLogRow
@@ -629,7 +634,7 @@ function LiveActivityContent({
               "flex size-4 items-center justify-center",
               failed
                 ? failedToolIconClassName
-                : highlighted
+                : highlighted || useSemanticGlyph
                   ? "text-foreground"
                   : "text-icon-muted",
             )}
@@ -638,6 +643,12 @@ function LiveActivityContent({
           >
             {iconNode ? (
               <span className={cn("flex", !highlighted && "opacity-70")}>{iconNode}</span>
+            ) : useSemanticGlyph ? (
+              <AgentActivityGlyph
+                kind={resolveAgentActivityKind(iconName)}
+                active={active}
+                className="size-3.5"
+              />
             ) : (
               <ToolActivityIconView
                 icon={toolIcon}
@@ -654,7 +665,7 @@ function LiveActivityContent({
           className={cn(
             "block truncate",
             highlighted && "text-foreground",
-            active && "live-tool-shine",
+            shine && "live-tool-shine",
           )}
         >
           {label}

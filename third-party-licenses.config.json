@@ -242,6 +242,16 @@
   ],
   "packageOverrides": [
     {
+      "name": "@hugeicons-pro/core-stroke-rounded",
+      "version": "4.5.0",
+      "license": "MIT",
+      "sourceUrl": "https://hugeicons.com/license-agreement",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Hugeicons"]
+      }
+    },
+    {
       "name": "entities",
       "version": "8.1.0",
       "license": "BSD-2-Clause",

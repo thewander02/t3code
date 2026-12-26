@@ -13,7 +13,7 @@ import { serializeComposerFileLink } from "@t3tools/shared/composerTrigger";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { T, useGT, useMessages } from "gt-react";
-import { ChevronsDownUpIcon, ChevronsUpDownIcon } from "lucide-react";
+import { ChevronsDownUpIcon, ChevronsUpDownIcon } from "~/lib/icons";
 import { type Ref, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { Button } from "~/components/ui/button";
@@ -259,17 +259,34 @@ export default function FileBrowserPanel({
       // The app menu owns focus; the tree's outside-click handler would dismiss it before click.
       context.close({ restoreFocus: !pointerIsFresh });
       void settlePromise(async () => {
+        const openItems = [
+          ...(isFile
+            ? [{ id: "open-in-new-tab", label: gt`Open in new tab`, icon: "file-text" }]
+            : []),
+          ...(canOpenPreview ? [{ id: "open-preview", label: gt`Open preview`, icon: "eye" }] : []),
+          ...fileMenuItems,
+        ];
         const clicked = await api.contextMenu.show(
           [
-            ...(isFile ? [{ id: "open-in-new-tab", label: gt`Open in new tab` }] : []),
-            ...(canOpenPreview ? [{ id: "open-preview", label: gt`Open preview` }] : []),
-            ...fileMenuItems,
+            ...openItems,
+            {
+              id: "add-to-chat",
+              label: gt`Add to chat`,
+              icon: "message-square-plus",
+              separatorBefore: openItems.length > 0,
+            },
+            { id: "copy-mention", label: gt`Copy mention`, icon: "at-sign" },
+            { id: "copy-path", label: gt`Copy path`, icon: "copy" },
             ...(downloadFile && item.kind !== "directory"
-              ? [{ id: "download", label: gt({ context: "verb, saves a file" })`Download` }]
+              ? [
+                  {
+                    id: "download",
+                    label: gt({ context: "verb, saves a file" })`Download`,
+                    icon: "download",
+                    separatorBefore: true,
+                  },
+                ]
               : []),
-            { id: "copy-path", label: gt`Copy path` },
-            { id: "copy-mention", label: gt`Copy mention` },
-            { id: "add-to-chat", label: gt`Add to chat` },
           ],
           position,
           pointerIsFresh ? pointer.source : undefined,

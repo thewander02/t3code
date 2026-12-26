@@ -21,7 +21,7 @@ import {
   ChevronDownIcon,
   ChevronUpIcon,
   CopyIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 
 import { cn } from "~/lib/utils";
 import { Button, buttonVariants } from "~/components/ui/button";
@@ -135,10 +135,11 @@ function errorDescriptionClampClass(
   return "line-clamp-4";
 }
 
-const toastCornerDismissClass = "absolute z-20 -top-1.5 -right-1.5";
+const toastCornerDismissClass =
+  "absolute z-20 -top-1.5 -right-1.5 opacity-0 transition-opacity duration-150 group-hover/toast:opacity-100 group-focus-within/toast:opacity-100 pointer-coarse:opacity-100";
 const toastCornerOrbClass = cn(
-  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-popover/92 text-muted-foreground shadow-sm outline-none backdrop-blur-sm",
-  "transition-[color,background-color,box-shadow] hover:bg-popover hover:text-foreground",
+  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-popover/95 text-muted-foreground shadow-sm outline-none backdrop-blur-md",
+  "transition-[color,background-color,box-shadow,scale] duration-150 ease-standard hover:bg-popover hover:text-foreground active:scale-[0.94]",
   "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
 );
 
@@ -390,26 +391,29 @@ function ToastBodyContent({
       >
         <div
           className={cn(
-            "flex min-w-0 gap-2",
-            !stackedActionLayout && !hasTrailingControls && "pr-6",
+            "flex min-w-0 items-center gap-2.5",
+            !stackedActionLayout && !hasTrailingControls && "pr-5",
           )}
         >
           {leadingIcon ? (
             <div
-              className="flex h-lh w-4 shrink-0 items-center justify-center"
+              className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-secondary/75 text-foreground"
               data-slot="toast-icon"
             >
               {leadingIcon}
             </div>
           ) : Icon ? (
             <div
-              className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+              className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-secondary/75 [&>svg]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0"
               data-slot="toast-icon"
             >
-              <Icon className="in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
+              <Icon className="in-data-[type=error]:text-destructive in-data-[type=info]:text-foreground/80 in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
             </div>
           ) : null}
-          <Toast.Title className="min-w-0 wrap-break-word font-medium" data-slot="toast-title" />
+          <Toast.Title
+            className="min-w-0 wrap-break-word font-medium tracking-[-0.01em]"
+            data-slot="toast-title"
+          />
         </div>
         <ToastDescriptionAndExpandable
           toastData={toastData}
@@ -657,7 +661,7 @@ function Toasts({ position }: { position: ToastPosition }) {
           return (
             <Toast.Root
               className={cn(
-                "dropdown-glass absolute z-[calc(9999-var(--toast-index))] w-full overflow-visible select-none rounded-lg text-popover-foreground shadow-xl shadow-black/25 [transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s] motion-reduce:transition-none",
+                "group/toast dropdown-glass absolute z-[calc(9999-var(--toast-index))] w-full overflow-visible select-none rounded-2xl text-popover-foreground shadow-(--smooth-shadow-ring-lg) [transition:transform_.45s_cubic-bezier(.22,1,.36,1),opacity_.35s,height_.15s] motion-reduce:transition-none",
                 "data-[position*=right]:right-0 data-[position*=right]:left-auto",
                 "data-[position*=left]:right-auto data-[position*=left]:left-0",
                 "data-[position*=center]:right-0 data-[position*=center]:left-0",
@@ -669,7 +673,7 @@ function Toasts({ position }: { position: ToastPosition }) {
                 visibleIndex > 0
                   ? "not-data-expanded:[--toast-calc-height:var(--toast-frontmost-height)] data-expanded:[--toast-calc-height:max(var(--toast-frontmost-height,var(--toast-height)),var(--toast-height))]"
                   : "[--toast-calc-height:max(var(--toast-frontmost-height,var(--toast-height)),var(--toast-height))]",
-                "[--toast-gap:--spacing(3)] [--toast-peek:--spacing(3)] [--toast-scale:calc(max(0,1-(var(--toast-index)*.1)))] [--toast-shrink:calc(1-var(--toast-scale))]",
+                "[--toast-gap:--spacing(2.5)] [--toast-peek:--spacing(2)] [--toast-scale:calc(max(0,1-(var(--toast-index)*.06)))] [--toast-shrink:calc(1-var(--toast-scale))]",
                 // Base UI measures with height:auto; --toast-height as min-height would prevent shrinking.
                 visibleIndex > 0
                   ? "not-data-expanded:h-(--toast-calc-height) data-expanded:h-auto"
@@ -811,8 +815,8 @@ function AnchoredToasts() {
             >
               <Toast.Root
                 className={cn(
-                  "dropdown-glass relative overflow-visible text-balance text-popover-foreground text-xs shadow-xl shadow-black/25 transition-[scale,opacity] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0",
-                  tooltipStyle ? "rounded-md" : "rounded-lg",
+                  "group/toast dropdown-glass relative overflow-visible text-balance text-popover-foreground text-xs shadow-(--smooth-shadow-ring-lg) transition-[scale,opacity] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0",
+                  tooltipStyle ? "rounded-full" : "rounded-2xl",
                 )}
                 data-slot="toast-popup"
                 onKeyDown={toast.transitionStatus === "ending" ? undefined : consumeToastEscape}

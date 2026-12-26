@@ -86,7 +86,7 @@ const RESTRICTED_UI_VARIANT_PATTERNS = [
 ];
 
 const RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS = {
-  name: "lucide-react",
+  name: "~/lib/icons",
   importNames: [
     "GitMerge",
     "GitMergeIcon",
@@ -699,7 +699,10 @@ export default defineConfig({
         },
       },
       {
-        files: ["apps/web/src/components/pullRequest/pullRequestIcons.tsx"],
+        files: [
+          "apps/web/src/components/pullRequest/pullRequestIcons.tsx",
+          "apps/web/src/lib/icons.tsx",
+        ],
         rules: { "eslint/no-restricted-imports": ["error", { paths: RESTRICTED_IMPORT_PATHS }] },
       },
       {
@@ -719,7 +722,9 @@ export default defineConfig({
                     "react-*",
                     "expo",
                     "expo-*",
-                    "lucide-react",
+                    "@hugeicons/*",
+                    "@hugeicons-pro/*",
+                    "~/lib/icons",
                     "@t3tools/client-runtime",
                     "@t3tools/client-runtime/*",
                     "../client/*",

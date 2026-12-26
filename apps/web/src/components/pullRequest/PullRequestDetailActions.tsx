@@ -13,7 +13,7 @@ import {
   GitBranchIcon,
   MessageSquareIcon,
   PlayIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import { useMessages, msg, Select, T, useGT } from "gt-react";
 import { useId, useState, type ReactNode } from "react";
 

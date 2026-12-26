@@ -1,4 +1,4 @@
-import { CircleAlertIcon, RefreshCwIcon } from "lucide-react";
+import { CircleAlertIcon, RefreshCwIcon } from "~/lib/icons";
 import {
   createContext,
   use,
@@ -70,33 +70,45 @@ function ThreadNowLine({
     measure();
     return observeResize(text, measure);
   });
+  const hasDetails = item.details !== undefined && item.details !== null;
   return (
     <ThreadNowDisclosureContext value={{ open, setOpen, panelId }}>
-      <div className="mx-auto w-full max-w-(--chat-content-max-width)">
+      <div
+        className={cn(
+          "mx-auto w-full max-w-(--chat-content-max-width)",
+          hasDetails &&
+            "mb-2 rounded-2xl border border-border/60 bg-card/85 px-2.5 py-1.5 shadow-2xs transition-[background-color,border-color,box-shadow] duration-200 ease-standard",
+        )}
+      >
         <div
           role={announce ? "alert" : undefined}
-          className={cn(lineClassName, "items-baseline", open && item.details && "pb-0.5")}
+          className={cn(
+            lineClassName,
+            "items-center",
+            hasDetails ? "px-0.5 pb-0" : "items-baseline",
+            open && hasDetails && "pb-1.5",
+          )}
           data-thread-now-line="true"
         >
           <span
             aria-hidden
-            className="flex size-3.5 shrink-0 self-center items-center justify-center"
+            className="flex size-4 shrink-0 self-center items-center justify-center text-foreground/80"
           >
             {item.icon}
           </span>
-          <span ref={textRef} className="min-w-0 truncate">
+          <span ref={textRef} className="min-w-0 flex-1 truncate">
             {item.title}
             {item.description ? (
               <>
                 {" "}
-                <span className="ms-0.5 text-muted-foreground/60 light:text-muted-foreground/80">
+                <span className="ms-0.5 text-muted-foreground/65 light:text-muted-foreground/80">
                   {item.description}
                 </span>
               </>
             ) : null}
           </span>
           {item.actions ? (
-            <span className="ms-1.5 flex shrink-0 items-baseline gap-2.5">{item.actions}</span>
+            <span className="ms-1.5 flex shrink-0 items-center gap-2">{item.actions}</span>
           ) : null}
         </div>
         {item.details}

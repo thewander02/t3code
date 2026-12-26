@@ -1,29 +1,39 @@
 import type { ContextMenuItem, ScopedThreadRef } from "@t3tools/contracts";
 import {
+  AlarmClockOffIcon,
   ArchiveIcon,
+  ArrowRightLeftIcon,
   CheckIcon,
   CircleCheckIcon,
   ClockIcon,
   CopyIcon,
   FolderIcon,
+  FolderOpenIcon,
   FolderPlusIcon,
   GitBranchIcon,
   HashIcon,
-  type LucideIcon,
+  type AppIcon,
+  LinkIcon,
   ListTreeIcon,
   UngroupIcon,
   MailOpenIcon,
   MessageSquareIcon,
   MessageSquarePlusIcon,
   MonitorUpIcon,
+  PencilIcon,
   PinIcon,
   PinOffIcon,
+  PlusIcon,
   RefreshCwIcon,
+  SettingsIcon,
   SquareArrowDownLeftIcon,
   SquareArrowOutUpRightIcon,
+  TextSearchIcon,
   TimerIcon,
   Trash2Icon,
-} from "lucide-react";
+  Undo2Icon,
+  UserPlusIcon,
+} from "~/lib/icons";
 
 import { useThreadActionMenu } from "../hooks/useThreadActionMenu";
 import {
@@ -34,28 +44,39 @@ import {
 } from "./CommandPalette.logic";
 import { THREAD_ACTION_SHORTCUTS, type ThreadActionMenuId } from "./threadActionMenu.logic";
 
-const ICONS: Record<string, LucideIcon> = {
-  "list-tree": ListTreeIcon,
-  ungroup: UngroupIcon,
+const ICONS: Record<string, AppIcon> = {
+  "alarm-clock-off": AlarmClockOffIcon,
   archive: ArchiveIcon,
+  "arrow-right-left": ArrowRightLeftIcon,
   "circle-check": CircleCheckIcon,
   clock: ClockIcon,
   copy: CopyIcon,
   folder: FolderIcon,
+  "folder-open": FolderOpenIcon,
   "folder-plus": FolderPlusIcon,
+  "folder-transfer": FolderOpenIcon,
   "git-branch": GitBranchIcon,
   hash: HashIcon,
+  link: LinkIcon,
+  "list-tree": ListTreeIcon,
   "mail-open": MailOpenIcon,
   "message-square": MessageSquareIcon,
   "message-square-plus": MessageSquarePlusIcon,
   "monitor-up": MonitorUpIcon,
+  pencil: PencilIcon,
   pin: PinIcon,
   "pin-off": PinOffIcon,
+  plus: PlusIcon,
   "refresh-cw": RefreshCwIcon,
+  settings: SettingsIcon,
   "square-arrow-down-left": SquareArrowDownLeftIcon,
   "square-arrow-out-up-right": SquareArrowOutUpRightIcon,
+  "text-search": TextSearchIcon,
   timer: TimerIcon,
   trash: Trash2Icon,
+  undo: Undo2Icon,
+  ungroup: UngroupIcon,
+  "user-plus": UserPlusIcon,
 };
 
 // The palette has its own rows for these, and no inline title editor for rename.

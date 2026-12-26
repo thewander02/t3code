@@ -22,7 +22,7 @@ import {
   GitBranchIcon,
   PlusIcon,
   Trash2Icon,
-} from "lucide-react";
+} from "~/lib/icons";
 import { type ReactNode, useRef, useState } from "react";
 import type {
   EnvironmentId,

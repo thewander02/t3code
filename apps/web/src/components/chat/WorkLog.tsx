@@ -39,7 +39,9 @@ export function WorkLogBlock({
 export function WorkLogList({ children }: { children: ReactNode }) {
   return (
     <GroupedRows value>
-      <div className="flex min-w-0 flex-col ps-4">{children}</div>
+      <div className="relative ms-2.5 flex min-w-0 flex-col border-s border-border/60 ps-3">
+        {children}
+      </div>
     </GroupedRows>
   );
 }
@@ -57,6 +59,7 @@ const focusRingClassName =
 type LineProps = Omit<ComponentProps<"div">, "className" | "style" | "children">;
 
 function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowContent & LineProps) {
+  const grouped = use(GroupedRows);
   return (
     <div
       {...lineProps}
@@ -70,7 +73,14 @@ function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowCont
         {icon ? (
           <span className="relative min-w-6 shrink-0 leading-0">
             <span className="inline-block h-6 min-w-6 overflow-hidden align-[calc(0.5cap_-_0.75rem)]">
-              <span className="flex size-full items-center justify-center">{icon}</span>
+              <span
+                className={cn(
+                  "flex size-full items-center justify-center",
+                  grouped && "mx-auto size-5 rounded-full bg-background ring-1 ring-border/55",
+                )}
+              >
+                {icon}
+              </span>
             </span>
           </span>
         ) : null}

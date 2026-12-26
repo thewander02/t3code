@@ -44,7 +44,7 @@ import {
   GitBranchIcon,
   GitForkIcon,
   SquareIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import { createContext, Fragment, use, useState, type ReactNode } from "react";
 
 import { RelativeTime } from "~/components/RelativeTime";
@@ -83,6 +83,7 @@ import { Spinner } from "../ui/spinner";
 import { toastManager } from "../ui/toast";
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { AgentElapsed, WorkflowMemberElapsed } from "./AgentElapsed";
+import { AgentActivityGlyph } from "./AgentActivityGlyph";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { phaseElapsed } from "./ThreadLineageWorkflowRow";
 import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "./ThreadRelationshipIcon";
@@ -94,7 +95,7 @@ import {
 } from "./threadSubagentsPanel.logic";
 
 const ROW_CLASS =
-  "group/subagent-row relative flex w-full items-center gap-2.5 rounded-md py-1.5 pr-1.5 text-left transition-colors hover:bg-accent/60";
+  "group/subagent-row relative flex w-full items-center gap-2.5 rounded-xl py-1.5 pr-2 text-left transition-colors hover:bg-accent/65";
 const HOVER_HIDE_CLASS =
   "transition-opacity group-hover/subagent-row:opacity-0 group-has-[[data-subagent-action]:focus-visible]/subagent-row:opacity-0 pointer-coarse:opacity-0";
 const TRIGGER_CLASS =
@@ -194,31 +195,30 @@ function SubagentRowTrailing(props: {
   const m = useMessages();
   const failed = props.status === "failed";
   const hasElapsed = deriveSubagentElapsedMs(props.timing, 0) !== null;
-  const showLabel =
-    props.active || failed || props.status === "waiting" || Boolean(props.attention) || !hasElapsed;
+  const statusText = props.attention ?? threadRelationshipStatusLabel(props.status, m);
   return (
-    <span
-      className={cn(
-        "flex items-center gap-1",
-        props.attention || props.active
-          ? "text-info"
-          : failed
-            ? "text-destructive"
-            : "text-muted-foreground",
-      )}
-    >
-      {showLabel ? (
-        <span className={props.attention ? "font-medium" : undefined}>
-          {props.attention ?? threadRelationshipStatusLabel(props.status, m)}
-        </span>
-      ) : null}
+    <span className="flex items-center gap-1.5">
+      <span
+        className={cn(
+          "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-3xs font-medium leading-none",
+          props.attention
+            ? "bg-warning/15 text-warning-foreground ring-1 ring-warning/30"
+            : props.active
+              ? "bg-foreground/10 text-foreground ring-1 ring-foreground/15"
+              : failed
+                ? "bg-destructive/12 text-destructive ring-1 ring-destructive/25"
+                : "bg-secondary/75 text-muted-foreground ring-1 ring-border/60",
+        )}
+      >
+        {props.active && !props.attention ? (
+          <AgentActivityGlyph kind="delegating" className="size-2.5" />
+        ) : null}
+        <span>{statusText}</span>
+      </span>
       {hasElapsed ? (
-        <>
-          {props.active || failed || props.attention ? <span aria-hidden>·</span> : null}
-          <span className="text-muted-foreground">
-            <AgentElapsed agent={props.timing} compact />
-          </span>
-        </>
+        <span className="min-w-8 text-right text-muted-foreground tabular-nums">
+          <AgentElapsed agent={props.timing} compact />
+        </span>
       ) : null}
     </span>
   );
@@ -1007,10 +1007,32 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
             </div>
           </ScrollArea>
 
-          <footer className="flex items-center justify-between border-t border-border/60 px-2.5 py-1.5 text-2xs text-muted-foreground">
-            <span className="min-w-0 truncate tabular-nums">
-              {summarizeSubagentStatuses(overview.statuses, m)}
-              {" · "}
+          <footer className="flex items-center justify-between gap-2 border-t border-border/60 px-3 py-2 text-2xs text-muted-foreground">
+            <span className="flex min-w-0 items-center gap-2">
+              {overview.rows.length <= 16 ? (
+                <span aria-hidden="true" className="flex shrink-0 items-center gap-0.5">
+                  {overview.rows.map((row) => (
+                    <span
+                      key={row.key}
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        row.status === "completed"
+                          ? "bg-foreground/75"
+                          : row.status === "failed"
+                            ? "bg-destructive"
+                            : row.status === "running"
+                              ? "bg-foreground/45 ring-1 ring-foreground/40"
+                              : "bg-muted-foreground/25",
+                      )}
+                    />
+                  ))}
+                </span>
+              ) : null}
+              <span className="min-w-0 truncate tabular-nums">
+                {summarizeSubagentStatuses(overview.statuses, m)}
+              </span>
+            </span>
+            <span className="shrink-0 font-medium tabular-nums text-foreground/75">
               {gt`${plural(
                 { count: overview.totalCount },
                 {

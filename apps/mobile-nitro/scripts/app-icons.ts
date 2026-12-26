@@ -15,40 +15,41 @@ const requireFromMobile = NodeModule.createRequire(NodePath.join(mobile, "packag
 
 // apps/mobile/src/components/ui/AppSymbol.tsx's CUSTOM_ICONS, plus the glyph names this app
 // already used for them.
-const TABLER_GLYPHS: Record<string, string> = {
-  "file.diff": "IconFileDiff",
-  "arrow.triangle.pull": "IconGitPullRequest",
-  "arrow.triangle.merge": "IconGitMerge",
-  "arrow.triangle.branch": "IconGitBranch",
-  "arrow.branch": "IconGitBranch",
-  "git.pull-request.closed": "IconGitPullRequestClosed",
-  "git.pull-request.draft": "IconGitPullRequestDraft",
-  "git.commit": "IconGitCommit",
-  "git.issue": "IconCircleDot",
-  robot: "IconRobot",
-  "user.exclamation": "IconUserExclamation",
+const HUGEICON_GLYPHS: Record<string, string> = {
+  "file.diff": "FileDiffIcon",
+  "arrow.triangle.pull": "GitPullRequestArrowIcon",
+  "arrow.triangle.merge": "GitMergeIcon",
+  "arrow.triangle.branch": "GitBranchIcon",
+  "arrow.branch": "GitBranchIcon",
+  "git.pull-request.closed": "GitPullRequestClosedIcon",
+  "git.pull-request.draft": "GitPullRequestDraftIcon",
+  "git.commit": "GitCommitHorizontalIcon",
+  "git.issue": "CircleDotIcon",
+  robot: "BotIcon",
+  "user.exclamation": "UserWarning01Icon",
 };
 
-type SvgNode = readonly [string, Record<string, string>];
+type SvgNode = readonly [string, Record<string, string | number>];
 
-function tablerIcon(component: string): {
-  readonly kind: "outline" | "filled";
-  readonly nodes: ReadonlyArray<SvgNode>;
-} {
-  const source = NodeFS.readFileSync(
-    requireFromMobile.resolve(`@tabler/icons-react-native/${component}`),
-    "utf8",
-  );
-  const match = source.match(
-    /createReactNativeComponent(?:\.default)?\("(outline|filled)", [^[]*(\[.*\])\);/,
-  );
-  if (match === null) throw new Error(`Could not read the nodes of ${component}`);
-  return { kind: match[1] as "outline" | "filled", nodes: JSON.parse(match[2]!) };
+function hugeiconNodes(component: string): ReadonlyArray<SvgNode> {
+  const mod: unknown = requireFromMobile(`@hugeicons-pro/core-stroke-rounded/${component}`);
+  const nodes = Array.isArray(mod)
+    ? mod
+    : typeof mod === "object" && mod !== null && "default" in mod
+      ? (mod as { default?: unknown }).default
+      : undefined;
+  if (!Array.isArray(nodes)) throw new Error(`Could not read the nodes of ${component}`);
+  return nodes as ReadonlyArray<SvgNode>;
 }
+
+const toSvgAttr = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 const element = ([tag, { key: _key, ...attributes }]: SvgNode) =>
   `<${tag} ${Object.entries(attributes)
-    .map(([name, value]) => `${name}="${value}"`)
+    .map(
+      ([name, value]) =>
+        `${toSvgAttr(name)}="${String(value).replaceAll("currentColor", "#000000")}"`,
+    )
     .join(" ")}/>`;
 
 // Drawn as a tinted mask, so black stands for the tint.
@@ -58,14 +59,15 @@ const strokeSvg = (nodes: ReadonlyArray<SvgNode>, strokeWidth: number) =>
   nodes.map(element).join("") +
   "</svg>\n";
 
-const filledSvg = (nodes: ReadonlyArray<SvgNode>) =>
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#000000" stroke="none">' +
-  nodes.map(element).join("") +
-  "</svg>\n";
-
-const tablerSvg = (component: string, strokeWidth = 2) => {
-  const icon = tablerIcon(component);
-  return icon.kind === "filled" ? filledSvg(icon.nodes) : strokeSvg(icon.nodes, strokeWidth);
+const hugeiconSvg = (component: string, strokeWidth = 1.75) => {
+  const nodes = hugeiconNodes(component).map(([tag, attrs]): SvgNode => [
+    tag,
+    {
+      ...attrs,
+      ...(attrs.strokeWidth !== undefined ? { strokeWidth: String(strokeWidth) } : {}),
+    },
+  ]);
+  return strokeSvg(nodes, strokeWidth);
 };
 
 // apps/mobile/src/features/threads/BrowserAppIcon.tsx.
@@ -121,7 +123,12 @@ const trees: { getBuiltInSpriteSheet: (set: string) => string } = await import(
 const builtInSprite = trees.getBuiltInSpriteSheet("complete");
 
 const directory = NodePath.join(import.meta.dirname, "../src/ui/icons");
-NodeFS.rmSync(directory, { recursive: true, force: true });
+NodeFS.rmSync(NodePath.join(directory, "files"), { recursive: true, force: true });
+for (const entry of NodeFS.existsSync(directory) ? NodeFS.readdirSync(directory) : []) {
+  if (/^(?:tabler|hugeicon)-.*\.svg$/u.test(entry) || entry === "browser-app.svg") {
+    NodeFS.rmSync(NodePath.join(directory, entry), { force: true });
+  }
+}
 NodeFS.mkdirSync(NodePath.join(directory, "files"), { recursive: true });
 
 const glyphImports: string[] = [];
@@ -134,14 +141,14 @@ const writeGlyph = (name: string, file: string, svg: string) => {
   }
   glyphEntries.push(`  ${JSON.stringify(name)}: ${identifier},`);
 };
-for (const [name, component] of Object.entries(TABLER_GLYPHS).toSorted(([a], [b]) =>
+for (const [name, component] of Object.entries(HUGEICON_GLYPHS).toSorted(([a], [b]) =>
   a.localeCompare(b),
 )) {
   const file = component
-    .replace(/^Icon/, "")
-    .replace(/(?<=[a-z])(?=[A-Z])/g, "-")
+    .replace(/Icon$/, "")
+    .replace(/(?<=[a-z0-9])(?=[A-Z])/g, "-")
     .toLowerCase();
-  writeGlyph(name, `tabler-${file}`, tablerSvg(component, 2));
+  writeGlyph(name, `hugeicon-${file}`, hugeiconSvg(component, 1.75));
 }
 writeGlyph("browser.app", "browser-app", strokeSvg(BROWSER_APP, 1.9));
 

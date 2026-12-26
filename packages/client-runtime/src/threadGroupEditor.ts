@@ -10,7 +10,7 @@ import { countProjectMonogramGraphemes, projectMonogram } from "@t3tools/shared/
 import * as Schema from "effect/Schema";
 import emojiRegex from "emoji-regex";
 import { msg } from "gt-i18n";
-import { icons, type Icons } from "lucide";
+import * as Hugeicons from "@hugeicons-pro/core-stroke-rounded";
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { threadGroupEditTargets, threadGroupIcons, threadGroupName } from "./state/threadGroups.ts";
 
@@ -35,8 +35,61 @@ export const groupIconColorLabels = {
   rose: msg({ context: "colour name, project icon colour" })`Rose`,
 } as const;
 
+type HugeiconNode = readonly [string, Readonly<Record<string, string | number>>];
+type HugeiconData = ReadonlyArray<HugeiconNode>;
+
 const isMonogram = Schema.is(ProjectMonogramText);
-const iconsByName: Icons = icons;
+const hugeiconsByName: Record<string, unknown> = Hugeicons;
+
+const LEGACY_ICON_ALIASES: Record<string, string> = {
+  "alert-triangle": "TriangleAlertIcon",
+  "chart-pie": "PieChart01Icon",
+  "circle-alert": "AlertCircleIcon",
+  "circle-help": "HelpCircleIcon",
+  "code-2": "CodeIcon",
+  "gamepad-2": "Gamepad01Icon",
+  "globe-2": "Globe02Icon",
+  "layers-3": "Layers01Icon",
+  "link-2": "Link02Icon",
+  "settings-2": "Settings02Icon",
+  "trash-2": "Delete02Icon",
+  "x-circle": "CircleXIcon",
+};
+
+function isHugeiconData(value: unknown): value is HugeiconData {
+  return Array.isArray(value);
+}
+
+function resolveHugeiconNodes(name: string): HugeiconData {
+  const alias = LEGACY_ICON_ALIASES[name];
+  if (alias) {
+    const data = hugeiconsByName[alias];
+    if (isHugeiconData(data)) return data;
+  }
+  const pascal = name
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+  const candidates = [`${pascal}Icon`, `${pascal}01Icon`, `${pascal}02Icon`];
+  const stripped = name.replace(/-\d+$/, "");
+  if (stripped !== name) {
+    const strippedPascal = stripped
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join("");
+    candidates.push(`${strippedPascal}Icon`, `${strippedPascal}01Icon`, `${strippedPascal}02Icon`);
+  }
+  for (const key of candidates) {
+    const data = hugeiconsByName[key];
+    if (isHugeiconData(data)) return data;
+  }
+  return Hugeicons.FolderCodeIcon;
+}
+
+function toSvgAttrName(name: string): string {
+  return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+}
+
 const suggestions = [
   "folder-code",
   "bug",
@@ -75,9 +128,12 @@ let iconNames: string[] | undefined;
 export function groupIconNames(query: string) {
   const filter = query.trim().toLowerCase().replaceAll(/\s+/g, "-");
   if (!filter) return suggestions;
-  iconNames ??= Object.keys(icons).map((name) =>
-    (name.match(/[A-Z][a-z]*|[0-9]+[a-z]*/g) ?? []).join("-").toLowerCase(),
-  );
+  iconNames ??= Object.entries(hugeiconsByName)
+    .filter(([key, value]) => key.endsWith("Icon") && isHugeiconData(value))
+    .map(([name]) => {
+      const base = name.endsWith("Icon") ? name.slice(0, -4) : name;
+      return (base.match(/[A-Z][a-z]*|[0-9]+[a-z]*/g) ?? []).join("-").toLowerCase();
+    });
   const matches = iconNames.filter((name) => name.includes(filter));
   const exact = matches.indexOf(filter);
   if (exact > 0) {
@@ -88,21 +144,18 @@ export function groupIconNames(query: string) {
 }
 
 export function groupIconSvg(icon: Extract<ProjectIconOverride, { kind: "lucide" }>) {
-  const key = icon.name
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-  const nodes = iconsByName[key] ?? icons.FolderCode;
+  const nodes = resolveHugeiconNodes(icon.name);
   const color = PROJECT_ICON_COLORS[icon.color];
   const body = nodes
     .map(([tag, attrs]) => {
       const attributes = Object.entries(attrs)
-        .map(([name, value]) => `${name}="${value}"`)
+        .filter(([name]) => name !== "key")
+        .map(([name, value]) => `${toSvgAttrName(name)}="${value}"`)
         .join(" ");
       return `<${tag} ${attributes}/>`;
     })
     .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body.replaceAll("currentColor", color)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body.replaceAll("currentColor", color)}</svg>`;
 }
 
 interface Draft {

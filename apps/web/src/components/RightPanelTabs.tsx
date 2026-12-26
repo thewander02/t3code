@@ -44,22 +44,22 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
-  Bot,
+  BotIcon as Bot,
   CircleDotIcon,
-  Smartphone,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  FileDiff,
-  Files,
-  Globe2,
-  MessagesSquare,
-  Plus,
-  TerminalSquare,
+  SmartphoneIcon as Smartphone,
+  ChevronDownIcon as ChevronDown,
+  ChevronLeftIcon as ChevronLeft,
+  ChevronRightIcon as ChevronRight,
+  FileDiffIcon as FileDiff,
+  FilesIcon as Files,
+  Globe2Icon as Globe2,
+  MessagesSquareIcon as MessagesSquare,
+  PlusIcon as Plus,
+  TerminalSquareIcon as TerminalSquare,
   Volume2Icon,
   VolumeOffIcon,
   WorkflowIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
@@ -295,10 +295,11 @@ function tabMuteMenuItem(
     canResolveRuntimeTabId: boolean;
   },
   resolve: MessageResolver = mSource,
-): { label: string; disabled: boolean } {
+): { label: string; icon: string; disabled: boolean } {
   const muted = input.overlay?.audioMuted ?? false;
   return {
     label: muted ? resolve(msg("Unmute tab")) : resolve(msg("Mute tab")),
+    icon: muted ? "volume-2" : "volume-x",
     disabled: input.overlay === null || !input.canResolveRuntimeTabId,
   };
 }
@@ -1516,15 +1517,10 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
 
     const items: ContextMenuItem<TabContextMenuAction>[] = [];
     if ((surface.kind === "thread" || surface.kind === "linked-thread") && props.onOpenInMainView) {
-      items.push({ id: "open-in-main-view", label: gt`Open in main view` });
+      items.push({ id: "open-in-main-view", label: gt`Open in main view`, icon: "panel-left" });
     }
     if (isPreviewFileSurface(surface) && props.onKeepFile) {
-      items.push({ id: "keep-open", label: gt`Keep open` });
-    }
-    if (surface.kind === "device" && props.onRenameDevice)
-      items.push({ id: "rename", label: gt`Rename` });
-    if (surface.kind === "file" && surface.attachment === undefined) {
-      items.push({ id: "copy-path", label: gt`Copy path` });
+      items.push({ id: "keep-open", label: gt`Keep open`, icon: "pin" });
     }
     const menuPreviewTabId = previewTabIdOf(surface, props.previewSessions);
     const menuOverlay = menuPreviewTabId ? (props.desktopByTabId[menuPreviewTabId] ?? null) : null;
@@ -1533,6 +1529,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       items.push({
         id: "duplicate",
         label: gt`Duplicate`,
+        icon: "copy",
         disabled: !props.browserAvailable || !menuPreviewTabId || !props.onDuplicateBrowser,
       });
       items.push({
@@ -1546,23 +1543,38 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
         ),
       });
     }
+    if (surface.kind === "device" && props.onRenameDevice) {
+      items.push({ id: "rename", label: gt`Rename`, icon: "pencil" });
+    }
+    if (surface.kind === "file" && surface.attachment === undefined) {
+      items.push({ id: "copy-path", label: gt`Copy path`, icon: "copy" });
+    }
+    const hasLeadingActions = items.length > 0;
     items.push(
       selectedIds.includes(surface.id)
-        ? { id: "close-selected", label: gt`Close selected tabs` }
-        : { id: "close", label: gt`Close` },
+        ? {
+            id: "close-selected",
+            label: gt`Close selected tabs`,
+            icon: "x",
+            separatorBefore: hasLeadingActions,
+          }
+        : { id: "close", label: gt`Close`, icon: "x", separatorBefore: hasLeadingActions },
       {
         id: "close-others",
         label: gt`Close others`,
+        icon: "x-circle",
         disabled: props.surfaces.length <= 1,
       },
       {
         id: "close-to-right",
         label: gt`Close to the right`,
+        icon: "arrow-right",
         disabled: surfaceIndex >= props.surfaces.length - 1,
       },
       {
         id: "close-all",
         label: gt`Close all`,
+        icon: "layers",
         disabled: props.surfaces.length === 0,
       },
     );

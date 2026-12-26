@@ -3,13 +3,7 @@ import {
   secretRequestPrivacyNote,
 } from "@t3tools/client-runtime/secret-request";
 import { T, useGT, useMessages } from "gt-react";
-import {
-  ChevronDownIcon,
-  EyeIcon,
-  EyeOffIcon,
-  KeyRoundIcon,
-  TriangleAlertIcon,
-} from "lucide-react";
+import { ChevronDownIcon, EyeIcon, EyeOffIcon, KeyRoundIcon, TriangleAlertIcon } from "~/lib/icons";
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

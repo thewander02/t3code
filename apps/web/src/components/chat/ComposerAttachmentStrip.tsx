@@ -14,10 +14,10 @@ import {
   FileIcon,
   FolderIcon,
   ImageIcon,
-  PaperclipIcon,
   PlayIcon,
+  PlusIcon,
   XIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import { type ComponentProps, type Ref, useLayoutEffect, useRef } from "react";
 
 import {
@@ -80,6 +80,50 @@ function ComposerAttachmentUploadProgress({
   fallback?: string;
 }) {
   return useAttachmentUploadProgress(id, upload) ?? fallback ?? null;
+}
+
+/** Clockwise rounded-rect perimeter ring tracing an uploading or preparing attachment tile (BoardUI pattern). */
+function ComposerTileUploadRing({
+  progress,
+  width,
+  height,
+  radius = 14,
+}: {
+  readonly progress: number | null;
+  readonly width: number;
+  readonly height: number;
+  readonly radius?: number;
+}) {
+  const stroke = 2;
+  const w = width - stroke;
+  const h = height - stroke;
+  const r = Math.min(radius, w / 2, h / 2);
+  // Approximate perimeter of a rounded rectangle for exact dashoffset tracing.
+  const perimeter = 2 * (w + h - 4 * r) + 2 * Math.PI * r;
+  const clamped = progress === null ? 0.25 : Math.max(0.06, Math.min(1, progress));
+  const offset = perimeter * (1 - clamped);
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${width} ${height}`}
+      fill="none"
+      className="pointer-events-none absolute inset-0 z-10 size-full text-foreground/85"
+    >
+      <rect
+        x={stroke / 2}
+        y={stroke / 2}
+        width={w}
+        height={h}
+        rx={r}
+        stroke="currentColor"
+        strokeWidth={stroke}
+        strokeLinecap="round"
+        strokeDasharray={perimeter}
+        strokeDashoffset={offset}
+        className="transition-[stroke-dashoffset] duration-200 ease-standard motion-reduce:transition-none"
+      />
+    </svg>
+  );
 }
 
 function ComposerImageFallback() {
@@ -271,10 +315,10 @@ export function ComposerAttachmentMediaRow({
               animationId={snapShotAnimationPending ? image.id : undefined}
               animationSource={snapShotAnimationPending ? source : undefined}
               className={cn(
-                "group/attachment shrink-0 snap-start bg-background",
+                "group/attachment shrink-0 snap-start bg-background transition-[opacity,scale] duration-200 ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none motion-reduce:starting:scale-100 motion-reduce:starting:opacity-100",
                 source?.kind === "snap-shot"
                   ? SNAP_SHOT_ATTACHMENT_FRAME_CLASS
-                  : "relative h-16 w-16 overflow-hidden rounded-lg border border-border/80",
+                  : "relative size-14 overflow-hidden rounded-xl border border-border/75 shadow-2xs",
                 snapShotAnimationPending && "invisible",
               )}
             >
@@ -348,22 +392,35 @@ export function ComposerAttachmentMediaRow({
                 />
               )}
               {(!ready || upload?.status === "uploading") && (
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-background/85 px-1 text-center text-3xs text-foreground">
-                  {upload?.status === "uploading" ? (
-                    <ComposerAttachmentUploadProgress id={image.id} upload={upload} />
-                  ) : (
-                    gt({
-                      context: "attachment status while an image is being processed",
-                    })`Preparing`
-                  )}
-                </span>
+                <>
+                  {source?.kind !== "snap-shot" ? (
+                    <ComposerTileUploadRing
+                      progress={
+                        upload?.status === "uploading" && typeof upload.progress === "number"
+                          ? upload.progress
+                          : null
+                      }
+                      width={56}
+                      height={56}
+                    />
+                  ) : null}
+                  <span className="pointer-events-none absolute right-1 top-1 z-20 rounded-full bg-background/90 px-1.5 py-0.5 text-3xs font-medium leading-none text-foreground tabular-nums shadow-2xs backdrop-blur-xs transition-opacity duration-150 group-hover/attachment:opacity-0 group-focus-within/attachment:opacity-0">
+                    {upload?.status === "uploading" ? (
+                      <ComposerAttachmentUploadProgress id={image.id} upload={upload} />
+                    ) : (
+                      gt({
+                        context: "attachment status while an image is being processed",
+                      })`…`
+                    )}
+                  </span>
+                </>
               )}
               {ready && upload?.status === "failed" && (
                 <SharedTooltipTrigger
                   render={
                     <Button
                       variant="overlay"
-                      size="icon-xs"
+                      size="icon-xs-pill"
                       className="absolute bottom-1 left-1"
                       onClick={() =>
                         retryAttachmentUpload({
@@ -383,14 +440,14 @@ export function ComposerAttachmentMediaRow({
               )}
               <span
                 className={cn(
-                  "absolute right-1 top-1 flex",
-                  source?.kind === "snap-shot" &&
-                    "opacity-0 transition-opacity pointer-coarse:opacity-100 group-hover/attachment:opacity-100 group-focus-within/attachment:opacity-100",
+                  "absolute right-1 top-1 z-20 flex transition-opacity duration-150",
+                  (source?.kind === "snap-shot" || !ready || upload?.status === "uploading") &&
+                    "opacity-0 pointer-coarse:opacity-100 group-hover/attachment:opacity-100 group-focus-within/attachment:opacity-100",
                 )}
               >
                 <Button
                   variant="media-close"
-                  size="icon-xs"
+                  size="icon-xs-pill"
                   onClick={() => onRemoveImage(image.id)}
                   aria-label={gt`Remove ${{ name: image.name }}`}
                 >
@@ -434,7 +491,7 @@ export function ComposerAttachmentMediaRow({
         return (
           <div
             key={file.id}
-            className="relative h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border border-border/80 bg-black"
+            className="group/attachment relative size-14 shrink-0 snap-start overflow-hidden rounded-xl border border-border/75 bg-black shadow-2xs"
           >
             <button
               type="button"
@@ -459,16 +516,23 @@ export function ComposerAttachmentMediaRow({
               <PlayIcon className="relative z-10 size-4 fill-current drop-shadow-md" />
             </button>
             {upload?.status === "uploading" && (
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-background/85 px-1 text-center text-3xs text-foreground">
-                <ComposerAttachmentUploadProgress id={file.id} upload={upload} />
-              </span>
+              <>
+                <ComposerTileUploadRing
+                  progress={typeof upload.progress === "number" ? upload.progress : null}
+                  width={56}
+                  height={56}
+                />
+                <span className="pointer-events-none absolute right-1 top-1 z-20 rounded-full bg-background/90 px-1.5 py-0.5 text-3xs font-medium leading-none text-foreground tabular-nums shadow-2xs backdrop-blur-xs">
+                  <ComposerAttachmentUploadProgress id={file.id} upload={upload} />
+                </span>
+              </>
             )}
             {upload?.status === "failed" && (
               <SharedTooltipTrigger
                 render={
                   <Button
                     variant="overlay"
-                    size="icon-xs"
+                    size="icon-xs-pill"
                     className="absolute bottom-1 left-1"
                     onClick={() =>
                       retryAttachmentUpload({
@@ -486,15 +550,17 @@ export function ComposerAttachmentMediaRow({
                 <RefreshIcon />
               </SharedTooltipTrigger>
             )}
-            <Button
-              variant="media-close"
-              size="icon-xs"
-              className="absolute right-1 top-1"
-              onClick={() => onRemoveFile(file.id)}
-              aria-label={gt`Remove ${{ name: file.name }}`}
-            >
-              <XIcon />
-            </Button>
+            {upload?.status !== "uploading" && (
+              <Button
+                variant="media-close"
+                size="icon-xs-pill"
+                className="absolute right-1 top-1 z-20"
+                onClick={() => onRemoveFile(file.id)}
+                aria-label={gt`Remove ${{ name: file.name }}`}
+              >
+                <XIcon />
+              </Button>
+            )}
           </div>
         );
       })}
@@ -531,7 +597,7 @@ export function ComposerAttachmentFileList({
   const locale = useFormattingLocale();
   const uploadsByImageId = useAttachmentUploadStore((state) => state.uploadsByImageId);
   return (
-    <div className="mb-3 flex flex-col gap-1">
+    <div className="mb-3 flex flex-wrap gap-2">
       {files.map((file) => {
         const fileCanUpload =
           supportsAttachmentUploads &&
@@ -539,68 +605,97 @@ export function ComposerAttachmentFileList({
         const upload = fileCanUpload ? uploadsByImageId[file.id] : undefined;
         const needsReattach = composerFileNeedsReattach(file);
         const canReattachFile = fileStagingLimit !== null && file.sizeBytes <= fileStagingLimit;
+        const isUploading = !needsReattach && upload?.status === "uploading";
+        const sizeLabel = formatAttachmentSize(file.sizeBytes, messages, locale);
         return (
           <div
             key={file.id}
-            className="flex min-w-0 items-center gap-2 py-1 text-sm text-foreground"
+            className={cn(
+              "group/file-tile relative flex h-14 w-24 shrink-0 flex-col justify-between overflow-hidden rounded-xl border bg-background/90 p-2 shadow-2xs transition-[border-color,background-color,opacity,scale] duration-200 ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none motion-reduce:starting:scale-100 motion-reduce:starting:opacity-100",
+              needsReattach
+                ? "border-warning/45 bg-warning-surface/40"
+                : upload?.status === "failed"
+                  ? "border-destructive/45 bg-destructive/5"
+                  : "border-border/75 hover:border-border hover:bg-background",
+            )}
           >
-            <PierreEntryIcon pathValue={file.name} kind="file" theme={resolvedTheme} />
-            <button
-              type="button"
-              disabled={needsReattach}
-              dir={textDirection(file.name)}
-              className="min-w-0 flex-1 truncate text-left hover:underline focus-visible:outline-2"
-              onClick={() => onPreviewFile(file.id)}
+            {isUploading ? (
+              <ComposerTileUploadRing
+                progress={typeof upload.progress === "number" ? upload.progress : null}
+                width={96}
+                height={56}
+              />
+            ) : null}
+            <div className="flex items-start justify-between gap-1">
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-muted/70">
+                <PierreEntryIcon
+                  pathValue={file.name}
+                  kind="file"
+                  theme={resolvedTheme}
+                  className="size-3.5"
+                />
+              </span>
+              <div className="flex items-center gap-0.5">
+                {isUploading ? (
+                  <span className="text-3xs font-medium leading-none text-foreground tabular-nums group-hover/file-tile:hidden">
+                    <ComposerAttachmentUploadProgress
+                      id={file.id}
+                      upload={upload}
+                      fallback={sizeLabel}
+                    />
+                  </span>
+                ) : null}
+                {!needsReattach && upload?.status === "failed" ? (
+                  <SharedTooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-tiny"
+                        onClick={() =>
+                          retryAttachmentUpload({
+                            environmentId,
+                            image: file,
+                            draftTarget: attachmentDraftTarget,
+                          })
+                        }
+                        disabled={!canOperateThread}
+                        aria-label={gt`Retry upload for ${{ name: file.name }}`}
+                      />
+                    }
+                    label={attachmentUploadFailureText(upload, messages)}
+                  >
+                    <RefreshIcon />
+                  </SharedTooltipTrigger>
+                ) : null}
+                <Button
+                  variant="ghost-muted"
+                  size="icon-tiny"
+                  className={isUploading ? "hidden group-hover/file-tile:inline-flex" : undefined}
+                  onClick={() => onRemoveFile(file.id)}
+                  aria-label={gt`Remove ${{ name: file.name }}`}
+                >
+                  <XIcon />
+                </Button>
+              </div>
+            </div>
+            <SharedTooltipTrigger
+              render={
+                <button
+                  type="button"
+                  disabled={needsReattach}
+                  dir={textDirection(file.name)}
+                  className="min-w-0 w-full cursor-pointer truncate text-left text-2xs font-medium leading-tight text-foreground hover:underline focus-visible:outline-2 disabled:cursor-default disabled:no-underline"
+                  onClick={() => onPreviewFile(file.id)}
+                />
+              }
+              label={
+                needsReattach
+                  ? `${file.name} · ${canReattachFile ? gt`Attach again` : gt`Remove to send`}`
+                  : `${file.name} · ${sizeLabel}`
+              }
             >
               {file.name}
-            </button>
-            <span className="shrink-0 text-xs text-secondary-label">
-              {needsReattach ? (
-                canReattachFile ? (
-                  gt`Attach again`
-                ) : (
-                  gt`Remove to send`
-                )
-              ) : upload?.status === "uploading" ? (
-                <ComposerAttachmentUploadProgress
-                  id={file.id}
-                  upload={upload}
-                  fallback={formatAttachmentSize(file.sizeBytes, messages, locale)}
-                />
-              ) : (
-                formatAttachmentSize(file.sizeBytes, messages, locale)
-              )}
-            </span>
-            {!needsReattach && upload?.status === "failed" ? (
-              <SharedTooltipTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon-xs"
-                    onClick={() =>
-                      retryAttachmentUpload({
-                        environmentId,
-                        image: file,
-                        draftTarget: attachmentDraftTarget,
-                      })
-                    }
-                    disabled={!canOperateThread}
-                    aria-label={gt`Retry upload for ${{ name: file.name }}`}
-                  />
-                }
-                label={attachmentUploadFailureText(upload, messages)}
-              >
-                <RefreshIcon />
-              </SharedTooltipTrigger>
-            ) : null}
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              onClick={() => onRemoveFile(file.id)}
-              aria-label={gt`Remove ${{ name: file.name }}`}
-            >
-              <XIcon />
-            </Button>
+            </SharedTooltipTrigger>
           </div>
         );
       })}
@@ -855,16 +950,15 @@ export function ComposerAttachButton({
   readonly onPickFolder?: (() => void) | undefined;
 }) {
   const gt = useGT();
-  // The clip's weight sits in its upper loop; 1px down reads as centered on the row.
-  const icon = <PaperclipIcon className="translate-y-px" />;
+  const icon = <PlusIcon />;
   if (onPickFolder === undefined) {
     return (
       <SharedTooltipTrigger
         render={
           <Button
             type="button"
-            variant="ghost"
-            size="icon-sm"
+            variant="secondary"
+            size="icon-sm-pill"
             onPointerDown={(event) => event.preventDefault()}
             onClick={onOpenPicker}
             aria-label={gt`Attach files`}
@@ -888,8 +982,8 @@ export function ComposerAttachButton({
             render={
               <Button
                 type="button"
-                variant="ghost"
-                size="icon-sm"
+                variant="secondary"
+                size="icon-sm-pill"
                 aria-label={gt`Attach files or a folder`}
               />
             }
