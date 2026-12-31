@@ -45,6 +45,7 @@ import Scissor01Icon from "@hugeicons-pro/core-stroke-rounded/Scissor01Icon";
 import SearchList01Icon from "@hugeicons-pro/core-stroke-rounded/SearchList01Icon";
 import Select01Icon from "@hugeicons-pro/core-stroke-rounded/Select01Icon";
 import Settings01Icon from "@hugeicons-pro/core-stroke-rounded/Settings01Icon";
+import ShipWheelIcon from "@hugeicons-pro/core-stroke-rounded/ShipWheelIcon";
 import SquareArrowDownLeftIcon from "@hugeicons-pro/core-stroke-rounded/SquareArrowDownLeftIcon";
 import SquareArrowUpRightIcon from "@hugeicons-pro/core-stroke-rounded/SquareArrowUpRightIcon";
 import Tick02Icon from "@hugeicons-pro/core-stroke-rounded/Tick02Icon";
@@ -112,6 +113,7 @@ const HUGEICON_BY_NAME: Record<string, HugeiconSvgData> = {
   scissors: Scissor01Icon,
   "select-all": Select01Icon,
   settings: Settings01Icon,
+  "ship-wheel": ShipWheelIcon,
   "square-arrow-down-left": SquareArrowDownLeftIcon,
   "square-arrow-out-up-right": SquareArrowUpRightIcon,
   "text-search": SearchList01Icon,

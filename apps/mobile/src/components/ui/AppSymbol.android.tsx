@@ -200,6 +200,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   circle: CircleIcon,
   "circle.fill": CircleIcon,
   "circle.dashed": CircleDashedIcon,
+  "square.stack.3d.up": Layers01Icon,
   "circle.inset.filled": CircleDotIcon,
   "circle.dashed.inset.filled": CircleDotIcon,
   "calendar.badge.clock": CalendarClockIcon,

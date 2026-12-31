@@ -585,6 +585,16 @@ const SETTINGS_ROWS = [
     ],
   },
   {
+    id: "leads",
+    title: msg("T3 Leads"),
+    to: "/settings/labs",
+    scope: "environment-defaults",
+    hiddenOnly: true,
+    searchTerms: [
+      msg("beta lead coordinator orchestrator manager agents delegate threads message user"),
+    ],
+  },
+  {
     id: "boring-sidebar-multiline",
     title: msg("Two-line folder rows"),
     to: "/settings/general",
@@ -2041,7 +2051,10 @@ const SETTINGS_SUBSECTIONS = {
       "delete-old-tool-calls",
     ],
   },
-  "hidden-settings": { title: hiddenSettingsTitle, rows: ["fold-background-updates"] },
+  "hidden-settings": {
+    title: hiddenSettingsTitle,
+    rows: ["leads", "fold-background-updates"],
+  },
   about: {
     title: msg("App"),
     rows: ["app-version", "update-track", "cli-command", "mobile-app", "welcome-page"],

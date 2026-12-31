@@ -5,7 +5,11 @@ import {
   useSetThreadGroups,
 } from "../components/ThreadGroupDialog";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
+import {
+  scopedThreadKey,
+  scopeProjectRef,
+  scopeThreadRef,
+} from "@t3tools/client-runtime/environment";
 import { requestCustomSnooze } from "../components/customSnoozeDialogStore";
 import { openGuestShareDialog } from "../components/chat/guestShareDialogState";
 import {
@@ -47,6 +51,7 @@ import { readEnvironmentScope } from "../state/session";
 import {
   readEnvironmentServerConfigLoaded,
   readEnvironmentSupportsAutoSettleOptOut,
+  readEnvironmentLeadsEnabled,
   readProjects,
   readThreadShell,
 } from "../state/entities";
@@ -66,6 +71,9 @@ import { hasUnseenCompletion } from "@t3tools/client-runtime/state/thread-status
 import { useUiStateStore } from "../uiStateStore";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { type NewThreadHandler, useNewThreadHandler } from "./useHandleNewThread";
+import { canRemoveFromLead, leadMenuState, leadOfMenu } from "@t3tools/client-runtime/state/lead";
+import { readLeadsFor, useMoveToLead } from "./useMoveToLead";
+import { useSetThreadLead } from "./useSetThreadLead";
 import { useClientSettings } from "./useSettings";
 import { canTurnThreadIntoProject, useThreadActions } from "./useThreadActions";
 
@@ -128,6 +136,8 @@ export function useThreadActionMenu(input: {
     turnThreadIntoProject,
   } = useThreadActions();
   const setThreadGroups = useSetThreadGroups();
+  const setThreadLead = useSetThreadLead();
+  const moveToLead = useMoveToLead();
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
     reportFailure: false,
   });
@@ -177,6 +187,13 @@ export function useThreadActionMenu(input: {
     const canToggleUnread =
       !hasUnseenCompletion({ ...thread, lastVisitedAt }) &&
       (thread.lastVisitedAt === undefined || canOperate);
+    const parentThreadId = thread.lineage.parentThreadId;
+    const leadThreadId =
+      parentThreadId != null &&
+      canRemoveFromLead(thread.source, parentThreadId) &&
+      readThreadShell(scopeThreadRef(threadRef.environmentId, parentThreadId))?.lead
+        ? parentThreadId
+        : null;
     // The menu item the user reads decides the action, also when the pop-out closes meanwhile.
     const wasPoppedOut = isThreadPoppedOut(threadRef);
     const items = buildThreadActionMenuItems(
@@ -189,6 +206,9 @@ export function useThreadActionMenu(input: {
         isPoppedOut: wasPoppedOut,
         canRename: onStartRename !== undefined,
         ...(groups ? { grouped: !!thread.group, groups } : {}),
+        lead: leadMenuState(thread, readEnvironmentLeadsEnabled(thread.environmentId)),
+        leads: readLeadsFor([thread]),
+        canLeaveLead: leadThreadId !== null,
         branch: thread.branch ?? null,
         isPinned: thread.pinnedAt != null,
         isSettled: supports.settlement && thread.settledOverride === "settled",
@@ -250,6 +270,11 @@ export function useThreadActionMenu(input: {
         if (group) void setThreadGroups([{ thread, group }]);
         return;
       }
+      if (action.startsWith("lead:")) {
+        const lead = leadOfMenu(action, readLeadsFor([thread]));
+        if (lead) moveToLead([threadRef], { to: lead.id });
+        return;
+      }
       const reportFailure = async (
         title: string,
         run: () => Promise<AtomCommandResult<unknown, unknown>>,
@@ -265,6 +290,13 @@ export function useThreadActionMenu(input: {
           return;
         case "ungroup":
           void setThreadGroups(ungrouped([thread]));
+          return;
+        case "make-lead":
+        case "end-lead":
+          void setThreadLead(threadRef, action === "make-lead");
+          return;
+        case "leave-lead":
+          if (leadThreadId !== null) moveToLead([threadRef], { from: leadThreadId });
           return;
         case "find":
           onFind?.(threadRef);

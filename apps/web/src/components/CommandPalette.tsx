@@ -89,6 +89,7 @@ import {
   PinIcon,
   PinOffIcon,
   PlugIcon,
+  ShipWheelIcon,
   SquarePenIcon,
   TextSearchIcon,
   UserPlusIcon,
@@ -1577,6 +1578,31 @@ function OpenCommandPaletteDialog(props: {
             defaultProjectRef,
             handleNewThread: (ref) => handleNewThread(readNewThreadProjectRef(ref)),
           });
+        },
+      });
+    }
+
+    if (
+      activeProjectTitle &&
+      contextualProjectRef !== null &&
+      serverConfigs.get(contextualProjectRef.environmentId)?.settings.leadsEnabled
+    ) {
+      actionItems.push({
+        kind: "action",
+        value: "action:new-lead",
+        searchTerms: ["new lead", "orchestrate", "delegate", "agents", "threads"],
+        title: (
+          <T>
+            New lead in{" "}
+            <bdi className="font-semibold">
+              <Var>{activeProjectTitle}</Var>
+            </bdi>
+          </T>
+        ),
+        searchTitle: gt`New lead in ${{ project: activeProjectTitle }}`,
+        icon: <ShipWheelIcon className={ITEM_ICON_CLASS} />,
+        run: async () => {
+          await handleNewThread(readNewThreadProjectRef(contextualProjectRef), { lead: true });
         },
       });
     }

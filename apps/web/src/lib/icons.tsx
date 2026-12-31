@@ -227,6 +227,7 @@ import _ShuffleIcon from "@hugeicons-pro/core-stroke-rounded/ShuffleIcon";
 import _SlidersHorizontalIcon from "@hugeicons-pro/core-stroke-rounded/SlidersHorizontalIcon";
 import _SmartphoneIcon from "@hugeicons-pro/core-stroke-rounded/SmartphoneIcon";
 import _SmilePlusIcon from "@hugeicons-pro/core-stroke-rounded/SmilePlusIcon";
+import _ShipWheelIcon from "@hugeicons-pro/core-stroke-rounded/ShipWheelIcon";
 import _SquareArrowDownLeftIcon from "@hugeicons-pro/core-stroke-rounded/SquareArrowDownLeftIcon";
 import _SquareArrowOutUpRightIcon from "@hugeicons-pro/core-stroke-rounded/SquareArrowOutUpRightIcon";
 import _SquareDashedIcon from "@hugeicons-pro/core-stroke-rounded/SquareDashedIcon";
@@ -574,6 +575,7 @@ export const ShieldCheckIcon = createHugeicon(_ShieldCheckIcon, "ShieldCheckIcon
 export const ShieldIcon = createHugeicon(_Shield01Icon, "ShieldIcon");
 export const ShieldOffIcon = createHugeicon(_ShieldOffIcon, "ShieldOffIcon");
 export const ShieldQuestionIcon = createHugeicon(_ShieldQuestionMarkIcon, "ShieldQuestionIcon");
+export const ShipWheelIcon = createHugeicon(_ShipWheelIcon, "ShipWheelIcon");
 export const ShuffleIcon = createHugeicon(_ShuffleIcon, "ShuffleIcon");
 export const SlidersHorizontalIcon = createHugeicon(
   _SlidersHorizontalIcon,
