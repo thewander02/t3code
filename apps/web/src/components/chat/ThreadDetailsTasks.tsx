@@ -1,9 +1,10 @@
-import type { OrchestrationV2PlanStep } from "@t3tools/contracts";
+import type { OrchestrationV2PlanStep } from "@t3tools/contracts/orchestrationV2";
 import { CheckIcon, ChevronDownIcon, CircleIcon } from "~/lib/icons";
 import { AgentActivityGlyph } from "./AgentActivityGlyph";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { useState } from "react";
 
+import { textDirection } from "~/textDirection";
 import { cn } from "../../lib/utils";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import { type TaskListPlan } from "../../session-logic";
@@ -62,6 +63,7 @@ export function ThreadDetailsTasks({
   );
 
   if (compact) {
+    const label = current?.text ?? gt`All done`;
     return (
       <ThreadDetailsSection
         headingId="thread-details-tasks-heading"
@@ -71,8 +73,11 @@ export function ThreadDetailsTasks({
       >
         <div className="flex h-6 min-w-0 items-center gap-2 px-2.5 text-xs">
           <span className="shrink-0 text-muted-foreground">{gt`Tasks`}</span>
-          <span className="min-w-0 flex-1 truncate text-foreground/80">
-            {current?.text ?? gt`All done`}
+          <span
+            className="min-w-0 flex-1 truncate text-left text-foreground/80"
+            dir={textDirection(label)}
+          >
+            {label}
           </span>
           {count}
         </div>
@@ -104,7 +109,11 @@ export function ThreadDetailsTasks({
         </Button>
       }
     >
-      <ul data-thread-details-task-list className="flex max-h-48 flex-col overflow-y-auto text-xs">
+      <ul
+        data-thread-details-task-list
+        aria-keyshortcuts="Space Shift+Space"
+        className="relative flex max-h-48 flex-col overflow-y-auto text-xs"
+      >
         {!expanded && !current ? (
           <li className="px-2.5 py-1 text-muted-foreground/60">{gt`All done`}</li>
         ) : null}

@@ -75,6 +75,7 @@ import HierarchyIcon from "@hugeicons-pro/core-stroke-rounded/HierarchyIcon";
 import Home01Icon from "@hugeicons-pro/core-stroke-rounded/Home01Icon";
 import Image01Icon from "@hugeicons-pro/core-stroke-rounded/Image01Icon";
 import InformationCircleIcon from "@hugeicons-pro/core-stroke-rounded/InformationCircleIcon";
+import KeyRoundIcon from "@hugeicons-pro/core-stroke-rounded/KeyRoundIcon";
 import KeyboardIcon from "@hugeicons-pro/core-stroke-rounded/KeyboardIcon";
 import KeyboardOffIcon from "@hugeicons-pro/core-stroke-rounded/KeyboardOffIcon";
 import LaptopIcon from "@hugeicons-pro/core-stroke-rounded/LaptopIcon";
@@ -109,6 +110,7 @@ import PlayIcon from "@hugeicons-pro/core-stroke-rounded/PlayIcon";
 import Plug01Icon from "@hugeicons-pro/core-stroke-rounded/Plug01Icon";
 import PlusIcon from "@hugeicons-pro/core-stroke-rounded/PlusIcon";
 import PlusMinusIcon from "@hugeicons-pro/core-stroke-rounded/PlusMinusIcon";
+import PowerIcon from "@hugeicons-pro/core-stroke-rounded/PowerIcon";
 import QrCodeIcon from "@hugeicons-pro/core-stroke-rounded/QrCodeIcon";
 import QuoteIcon from "@hugeicons-pro/core-stroke-rounded/QuoteIcon";
 import RefreshCwIcon from "@hugeicons-pro/core-stroke-rounded/RefreshCwIcon";
@@ -117,6 +119,7 @@ import ServerIcon from "@hugeicons-pro/core-stroke-rounded/ServerIcon";
 import Settings01Icon from "@hugeicons-pro/core-stroke-rounded/Settings01Icon";
 import Share01Icon from "@hugeicons-pro/core-stroke-rounded/Share01Icon";
 import ShieldAlertIcon from "@hugeicons-pro/core-stroke-rounded/ShieldAlertIcon";
+import ShieldCheckIcon from "@hugeicons-pro/core-stroke-rounded/ShieldCheckIcon";
 import ShieldQuestionMarkIcon from "@hugeicons-pro/core-stroke-rounded/ShieldQuestionMarkIcon";
 import SlidersHorizontalIcon from "@hugeicons-pro/core-stroke-rounded/SlidersHorizontalIcon";
 import SmartphoneIcon from "@hugeicons-pro/core-stroke-rounded/SmartphoneIcon";
@@ -244,12 +247,14 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   keyboard: KeyboardIcon,
   laptopcomputer: LaptopIcon,
   link: Link02Icon,
+  lock: LockIcon,
   "list.number": ListOrderedIcon,
   "list.bullet.indent": ListTreeIcon,
   "line.3.horizontal": Menu02Icon,
   "line.3.horizontal.decrease": FilterIcon,
   "line.3.horizontal.decrease.circle": FilterIcon,
   "line.3.horizontal.decrease.circle.fill": FilterIcon,
+  key: KeyRoundIcon,
   macmini: ServerIcon,
   macstudio: MonitorIcon,
   magnifyingglass: Search01Icon,
@@ -268,6 +273,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   photo: Image01Icon,
   pin: PinIcon,
   "pin.slash": PinOffIcon,
+  power: PowerIcon,
   play: PlayIcon,
   "play.fill": PlayIcon,
   pause: PauseIcon,
@@ -303,6 +309,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   "quote.bubble": QuoteIcon,
   "questionmark.bubble": MessageCircleQuestionMarkIcon,
   "questionmark.circle.fill": HelpCircleIcon,
+  "checkmark.shield": ShieldCheckIcon,
   "exclamationmark.shield": ShieldQuestionMarkIcon,
   "exclamationmark.shield.fill": ShieldAlertIcon,
   "bubble.left.and.bubble.right": MessageSquareIcon,

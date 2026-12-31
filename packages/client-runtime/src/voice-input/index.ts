@@ -47,6 +47,7 @@ export {
   pendingAudioGrant,
   VOICE_AUDIO_GRANT_STORAGE_KEY,
   voiceAudioGrantSavedKey,
+  voiceDestinationDisconnected,
 } from "./destination.ts";
 export { openSpeechStream } from "./stream.ts";
 export {
@@ -65,9 +66,11 @@ export {
   getSpeechSynthesisModels,
   getSpeechSynthesisTimings,
   isSpeechModelBusyError,
+  speechModelDownloadErrorDetail,
   speakSpeechMath,
   linkSpeechSynthesisModels,
   prepareSpeechSynthesis,
   removeSpeechSynthesisModel,
   startSpeechSynthesis,
+  stopSpeechSynthesis,
 } from "./environment.ts";

@@ -9,12 +9,16 @@ import {
   type ReactNode,
 } from "react";
 
-import type { ThreadSyncPhase } from "@t3tools/client-runtime/state/threads";
+import {
+  threadErrorText,
+  type ThreadSyncError,
+  type ThreadSyncPhase,
+} from "@t3tools/client-runtime/state/threads";
 
 import { observeResize } from "~/lib/observeResize";
 import { threadSyncLabel } from "../../threadSync";
 import { cn } from "~/lib/utils";
-import { useMessages } from "gt-react";
+import { useGT, useMessages } from "gt-react";
 
 interface ThreadNowDisclosureState {
   readonly open: boolean;
@@ -81,7 +85,6 @@ function ThreadNowLine({
         )}
       >
         <div
-          role={announce ? "alert" : undefined}
           className={cn(
             lineClassName,
             "items-center",
@@ -96,7 +99,13 @@ function ThreadNowLine({
           >
             {item.icon}
           </span>
-          <span ref={textRef} className="min-w-0 flex-1 truncate">
+          {/* Actions stay outside the alert: their timer would be announced every second. */}
+          <span
+            role={announce ? "alert" : undefined}
+            dir="auto"
+            ref={textRef}
+            className="min-w-0 flex-1 truncate"
+          >
             {item.title}
             {item.description ? (
               <>
@@ -117,7 +126,15 @@ function ThreadNowLine({
   );
 }
 
-export function ThreadSyncStatus({ phase }: { readonly phase: ThreadSyncPhase }) {
+export function ThreadSyncStatus({
+  phase,
+  loadError,
+}: {
+  readonly phase: ThreadSyncPhase;
+  /** Why the thread has no messages to show; null once any have loaded. */
+  readonly loadError: ThreadSyncError | null;
+}) {
+  const gt = useGT();
   const m = useMessages();
   return (
     <div
@@ -126,7 +143,16 @@ export function ThreadSyncStatus({ phase }: { readonly phase: ThreadSyncPhase })
       data-composer-sync-status={phase}
     >
       {phase === "failed" ? <CircleAlertIcon aria-hidden /> : <RefreshCwIcon aria-hidden />}
-      <span className="truncate">{threadSyncLabel(phase, m)}</span>
+      {loadError === null ? (
+        <span className="truncate">{threadSyncLabel(phase, m)}</span>
+      ) : (
+        <span dir="auto" className="min-w-0 wrap-break-word">
+          {gt`Could not load conversation`}{" "}
+          <span className="ms-0.5 text-muted-foreground/60 light:text-muted-foreground/80">
+            {threadErrorText(loadError, m)}
+          </span>
+        </span>
+      )}
     </div>
   );
 }

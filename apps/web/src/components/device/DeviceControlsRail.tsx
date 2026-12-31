@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@t3tools/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@t3tools/contracts/device";
 import {
   CameraIcon as Camera,
   ChevronLeftIcon as ChevronLeft,
